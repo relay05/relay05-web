@@ -1,6 +1,6 @@
 # Quy tắc cho AI làm việc trong kho relay05-web
 
-Kho này là website giới thiệu Relay05 ERP (relay05.vn). Chủ sở hữu: anh Võ Minh Chánh.
+Kho này là website giới thiệu Relay05 (relay05.vn). Chủ sở hữu: anh Võ Minh Chánh.
 
 - Mỗi việc gắn một mã phiếu (ví dụ WEB-02). Phiếu nằm trong kho relay05/relay05-tai-lieu (Issues).
 - Làm trên nhánh riêng, mở Pull Request vào `main`, tiêu đề bắt đầu bằng mã phiếu. Không tự gộp vào `main`; anh Chánh duyệt bằng cách gõ DONG Y.
