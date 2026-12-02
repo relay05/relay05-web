@@ -77,33 +77,40 @@ const layers = [
   ['04 · INTELLIGENCE', 'Trí tuệ nhân tạo', 'Phân tích, dự báo, gợi ý.'],
 ];
 
-const plans = [
-  ['Community', 'Miễn phí chức năng cơ bản', 'Cho hộ kinh doanh, nhà phân phối nhỏ bắt đầu quản trị bằng dữ liệu.'],
-  ['Business', 'Thu phí theo năm', 'Cho doanh nghiệp vừa và nhỏ cần đủ mua hàng, kho, bán hàng, công nợ, nhân sự.'],
-  ['Enterprise', 'Theo phạm vi triển khai', 'Cho doanh nghiệp có nhiều kho, nhiều chi nhánh hoặc nhà máy.'],
+const steps = [
+  ['01', 'Tìm hiểu và đối chiếu chuẩn ngành', 'Ngồi cùng chủ doanh nghiệp để hiểu cách đang vận hành, rồi đối chiếu với chuẩn quản trị của ngành: dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…'],
+  ['02', 'Thiết kế quy trình', 'Thống nhất cách làm cho từng khâu: mua hàng, kho, bán hàng, công nợ, báo cáo. Quy trình đúng trước, công cụ sau.'],
+  ['03', 'Dựng ERP theo nhu cầu', 'Chỉ dựng những phần doanh nghiệp thật sự cần, theo đúng quy trình đã thống nhất. Không bắt doanh nghiệp đổi theo phần mềm.'],
+  ['04', 'Vận hành và điều chỉnh', 'Cùng doanh nghiệp chạy thực tế, đo kết quả và điều chỉnh khi doanh nghiệp lớn lên hoặc thay đổi cách quản trị.'],
+];
+
+const pricing = [
+  ['Chức năng cơ bản', 'Miễn phí lâu dài', 'Những phần quản trị nền tảng để doanh nghiệp bắt đầu làm việc trên dữ liệu.'],
+  ['Module nâng cao', 'Dùng thử miễn phí 3 tháng', 'Trải nghiệm phần nâng cao trên chính dữ liệu của doanh nghiệp trước khi quyết định.'],
+  ['Sau thời gian dùng thử', 'Phí thường niên', 'Module (phân hệ) nâng cao được thiết kế theo yêu cầu quản trị của chủ doanh nghiệp, tính phí theo năm.'],
 ];
 
 const roadmap = [
-  ['Q1/2027', 'Hoàn thiện', 'Chuẩn hóa các phân hệ cốt lõi cho ngành dược, mỹ phẩm.'],
-  ['Q2/2027', 'Thử nghiệm', 'Dùng thử cùng 5–10 doanh nghiệp, đo hiệu quả thực tế.'],
-  ['Q3–Q4/2027', 'Ra mắt', 'Mở gói Community và Business khi đủ điều kiện.'],
+  ['Q1/2027', 'Hoàn thiện', 'Xây bộ chuẩn quản trị và các phần cốt lõi cho ngành dược phẩm, thực phẩm bảo vệ sức khỏe.'],
+  ['Q2/2027', 'Thử nghiệm', 'Đồng hành cùng 5–10 doanh nghiệp, đo hiệu quả thực tế.'],
+  ['Q3–Q4/2027', 'Ra mắt', 'Mở chức năng cơ bản miễn phí và module nâng cao khi đủ điều kiện.'],
   ['2028+', 'Mở rộng', 'Thêm AI, kết nối sàn thương mại điện tử, ngành mới.'],
 ];
 ---
 <Base
-  title="Relay05 ERP – Phần mềm quản trị cho doanh nghiệp sản xuất, nhập khẩu, phân phối, bán lẻ"
-  description="Relay05 ERP giúp doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, bán lẻ dược phẩm, thực phẩm bảo vệ sức khỏe, mỹ phẩm, hàng tiêu dùng quản lý lô, hạn dùng, kho, bán hàng, công nợ trên một nền tảng."
+  title="Relay05 – Cùng doanh nghiệp xây hệ thống quản trị đúng chuẩn ngành"
+  description="Relay05 không bán phần mềm. Relay05 trực tiếp cùng doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, bán lẻ xây hệ thống quản trị (ERP) vừa với nhu cầu thật, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng."
 >
   <!-- HERO -->
   <section class="bg-ink text-paper">
     <div class="wrap grid gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.6fr_1fr] lg:items-end">
       <div>
-        <p class="eyebrow-dark">Relay05 ERP · Sản xuất · Nhập khẩu · Phân phối · Bán lẻ</p>
-        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Quản trị doanh nghiệp bằng chính dữ liệu của mình.</h1>
-        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Phần mềm quản trị (ERP) cho doanh nghiệp vừa và nhỏ tại Việt Nam trong sản xuất, nhập khẩu, phân phối và bán lẻ: dược phẩm, thực phẩm bảo vệ sức khỏe, mỹ phẩm, hàng tiêu dùng. Nắm từng lô hàng, từng hạn dùng, từng khoản công nợ – trên một hệ thống.</p>
+        <p class="eyebrow-dark">Relay05 · Sản xuất · Nhập khẩu · Phân phối · Bán lẻ</p>
+        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Không bán phần mềm. Cùng anh/chị xây hệ thống quản trị đúng chuẩn ngành.</h1>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Relay05 trực tiếp đồng hành với doanh nghiệp vừa và nhỏ – sản xuất, nhập khẩu, phân phối, bán lẻ – để xây ERP (Enterprise Resource Planning – hệ thống quản trị doanh nghiệp) vừa với cách chủ doanh nghiệp điều hành, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…</p>
         <div class="mt-10 flex flex-wrap gap-3">
           <a href="/lien-he/" class="btn-accent text-[17px] px-7">Tham gia thử nghiệm 2027</a>
-          <a href="#giai-phap" class="btn-ghost text-[17px] px-7">Xem giải pháp</a>
+          <a href="#cach-lam" class="btn-ghost text-[17px] px-7">Xem cách Relay05 làm</a>
         </div>
       </div>
       <div class="border-t border-ink-line pt-6">
@@ -163,7 +170,8 @@ const roadmap = [
   <!-- MODULES -->
   <section id="giai-phap" class="wrap py-20 md:py-28 scroll-mt-6">
     <p class="eyebrow">Giải pháp</p>
-    <h2 class="h2 mt-4 max-w-3xl">Một hệ thống nối liền từ lúc mua hàng đến lúc thu tiền.</h2>
+    <h2 class="h2 mt-4 max-w-3xl">Chọn đúng phần doanh nghiệp cần, nối liền từ lúc mua hàng đến lúc thu tiền.</h2>
+    <p class="mt-5 max-w-3xl text-lg text-muted">Đây là những phần có thể xây cho doanh nghiệp. Mỗi doanh nghiệp chỉ dùng những phần phù hợp với ngành và cách quản trị của mình.</p>
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {modules.map(([t, d], i) => (
         <div class={i === modules.length - 1 ? 'rounded-2xl p-7 bg-ink text-paper' : 'card !p-7'}>
@@ -176,7 +184,7 @@ const roadmap = [
 
     <div class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
       <div>
-        <h3 class="text-2xl md:text-3xl font-extrabold">ERP là nền tảng. AI là năng lực mở rộng.</h3>
+        <h3 class="text-2xl md:text-3xl font-extrabold">Quy trình trước, công cụ sau. AI đến khi dữ liệu đã chuẩn.</h3>
         <p class="mt-4 text-lg text-muted">ERP (Enterprise Resource Planning – hệ thống quản trị nguồn lực doanh nghiệp) chỉ phát huy khi dữ liệu và quy trình đáng tin cậy. Vì vậy Relay05 xây theo bốn tầng, từ dưới lên.</p>
       </div>
       <div class="grid gap-3 sm:grid-cols-2">
@@ -191,26 +199,42 @@ const roadmap = [
     </div>
   </section>
 
-  <!-- PLANS -->
-  <section class="bg-white">
+  <!-- HOW WE WORK -->
+  <section id="cach-lam" class="bg-white scroll-mt-6">
     <div class="wrap py-20 md:py-28">
-      <p class="eyebrow">Gói dịch vụ dự kiến</p>
-      <h2 class="h2 mt-4 max-w-3xl">Bắt đầu nhỏ, mở rộng khi doanh nghiệp lớn lên.</h2>
-      <p class="mt-5 max-w-3xl text-lg text-muted">Mỗi doanh nghiệp có dữ liệu và quyền truy cập riêng biệt. Giá và phạm vi từng gói sẽ công bố sau giai đoạn thử nghiệm.</p>
-      <div class="mt-12 grid gap-4 md:grid-cols-3">
-        {plans.map(([n, p, d], i) => (
-          <div class={i === 1 ? 'rounded-2xl p-8 border-2 border-accent bg-paper' : 'rounded-2xl p-8 border border-line'}>
-            <p class="text-2xl font-extrabold">{n}</p>
-            <p class="mt-2 font-semibold text-accent-deep">{p}</p>
-            <p class="mt-3 text-muted">{d}</p>
-          </div>
+      <p class="eyebrow">Cách Relay05 làm việc</p>
+      <h2 class="h2 mt-4 max-w-3xl">Relay05 không giao phần mềm rồi để doanh nghiệp tự xoay xở.</h2>
+      <p class="mt-5 max-w-3xl text-lg text-muted">Phần mềm và ERP trên thị trường rất nhiều; khó nhất là chọn và dùng cho đúng. Relay05 cùng chủ doanh nghiệp đi qua bốn bước.</p>
+      <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([n, t, d], i) => (
+          <li class={i === 0 ? 'rounded-2xl p-7 bg-ink text-paper' : 'rounded-2xl p-7 border border-line'}>
+            <p class={i === 0 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{n}</p>
+            <p class="mt-3 text-lg font-bold">{t}</p>
+            <p class={i === 0 ? 'mt-2 text-mist' : 'mt-2 text-muted'}>{d}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section id="chi-phi" class="wrap py-20 md:py-28 scroll-mt-6">
+    <p class="eyebrow">Chi phí dự kiến</p>
+    <h2 class="h2 mt-4 max-w-3xl">Bắt đầu miễn phí. Trả phí khi thấy giá trị.</h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {pricing.map(([n, p, d], i) => (
+        <div class={i === 0 ? 'rounded-2xl p-8 border-2 border-accent' : 'rounded-2xl p-8 border border-line'}>
+          <p class="text-2xl font-extrabold">{n}</p>
+          <p class="mt-2 font-semibold text-accent-deep">{p}</p>
+          <p class="mt-3 text-muted">{d}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-muted">Mỗi doanh nghiệp có dữ liệu và quyền truy cập riêng biệt. Phạm vi chức năng cơ bản và mức phí cụ thể sẽ công bố khi ra mắt, sau giai đoạn thử nghiệm năm 2027.</p>
+  </section>
+
   <!-- STORY -->
-  <section class="wrap py-20 md:py-28">
+  <section class="bg-white"><div class="wrap py-20 md:py-28">
     <p class="eyebrow">Câu chuyện Relay05</p>
     <h2 class="h2 mt-4 max-w-3xl">Một bài toán quản trị từ năm 2005 vẫn còn nguyên giá trị hôm nay.</h2>
     <div class="mt-12 grid gap-6 md:grid-cols-2">
@@ -228,9 +252,9 @@ const roadmap = [
     <dl class="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-3">
       <div><dt class="text-2xl font-extrabold">Relay</dt><dd class="mt-1 text-muted">Tiếp nối, chuyển giao, kết nối kinh nghiệm quản trị.</dd></div>
       <div><dt class="text-2xl font-extrabold text-accent-deep">05</dt><dd class="mt-1 text-muted">Dấu mốc năm 2005 – năm khởi nguồn của ý tưởng.</dd></div>
-      <div><dt class="text-2xl font-extrabold">ERP</dt><dd class="mt-1 text-muted">Enterprise Resource Planning – quản trị nguồn lực doanh nghiệp.</dd></div>
+      <div><dt class="text-2xl font-extrabold">Better Data. Better Business.</dt><dd class="mt-1 text-muted">Dữ liệu tốt hơn. Quản trị tốt hơn.</dd></div>
     </dl>
-  </section>
+  </div></section>
 
   <!-- ROADMAP -->
   <section id="lo-trinh" class="bg-ink text-paper scroll-mt-6">
@@ -269,7 +293,7 @@ const roadmap = [
       <div>
         <p class="eyebrow">Chương trình thử nghiệm 2027</p>
         <h2 class="h2 mt-4">Cùng xây dựng Relay05 từ những ngày đầu.</h2>
-        <p class="mt-5 text-lg text-muted">Relay05 tìm 5–10 doanh nghiệp vừa và nhỏ dùng thử trong năm 2027. Doanh nghiệp tham gia được hỗ trợ trực tiếp từ nhà sáng lập và được góp ý để phần mềm sát với cách mình vận hành.</p>
+        <p class="mt-5 text-lg text-muted">Relay05 tìm 5–10 doanh nghiệp vừa và nhỏ dùng thử trong năm 2027. Doanh nghiệp tham gia được nhà sáng lập trực tiếp đồng hành để xây hệ thống quản trị sát với cách mình vận hành.</p>
         <ul class="mt-8 space-y-3 text-muted">
           <li>✓&nbsp; Nhà sáng lập trực tiếp tìm hiểu quy trình của doanh nghiệp</li>
           <li>✓&nbsp; Cùng thiết lập dữ liệu ban đầu</li>
