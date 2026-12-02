@@ -1,0 +1,49 @@
+---
+// Form do Netlify Forms nhận và lưu. Tên form "dang-ky-thu-nghiem" phải giữ nguyên.
+const field = 'w-full min-h-12 rounded-lg border border-ink-line bg-ink-2 px-4 text-base text-paper placeholder:text-mist-2';
+const label = 'flex flex-col gap-1.5 text-sm text-mist';
+---
+<form
+  name="dang-ky-thu-nghiem"
+  method="POST"
+  action="/cam-on/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="bg-ink text-paper rounded-3xl p-7 md:p-10 flex flex-col gap-4"
+>
+  <input type="hidden" name="form-name" value="dang-ky-thu-nghiem" />
+  <p class="hidden"><label>Không điền ô này: <input name="bot-field" /></label></p>
+
+  <p class="text-2xl font-bold">Đăng ký dùng thử</p>
+  <label class={label}>Họ và tên *
+    <input class={field} type="text" name="ho-ten" autocomplete="name" required placeholder="Nguyễn Văn A" />
+  </label>
+  <label class={label}>Tên doanh nghiệp *
+    <input class={field} type="text" name="doanh-nghiep" autocomplete="organization" required placeholder="Công ty / hộ kinh doanh" />
+  </label>
+  <label class={label}>Lĩnh vực chính
+    <select class={field} name="linh-vuc">
+      <option>Phân phối dược phẩm</option>
+      <option>Nhập khẩu, phân phối mỹ phẩm</option>
+      <option>Sản xuất mỹ phẩm / nhận gia công (OEM)</option>
+      <option>Thực phẩm bảo vệ sức khỏe</option>
+      <option>Lĩnh vực khác</option>
+    </select>
+  </label>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class={label}>Số điện thoại *
+      <input class={field} type="tel" name="dien-thoai" autocomplete="tel" required placeholder="09xx xxx xxx" />
+    </label>
+    <label class={label}>Email
+      <input class={field} type="email" name="email" autocomplete="email" placeholder="ban@congty.vn" />
+    </label>
+  </div>
+  <label class={label}>Doanh nghiệp anh/chị đang gặp khó khăn gì nhất?
+    <textarea class={`${field} py-3 min-h-28`} name="nhu-cau" rows="3" placeholder="Ví dụ: khó kiểm soát hạn dùng, công nợ nhà thuốc, báo cáo chậm…"></textarea>
+  </label>
+  <label class="flex items-start gap-3 text-sm text-mist">
+    <input type="checkbox" name="dong-y" value="co" required class="mt-1 size-5 accent-[#F27A3A]" />
+    <span>Tôi đồng ý để Relay05 dùng thông tin trên để liên hệ về chương trình thử nghiệm, theo <a href="/chinh-sach-bao-mat/" class="text-accent">Chính sách bảo mật thông tin</a>.</span>
+  </label>
+  <button type="submit" class="btn-accent mt-2 text-[17px] cursor-pointer">Gửi đăng ký</button>
+</form>

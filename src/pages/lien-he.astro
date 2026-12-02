@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupForm from '../components/SignupForm.astro';
+---
+<Base
+  title="Đăng ký dùng thử Relay05 ERP"
+  description="Đăng ký tham gia chương trình thử nghiệm Relay05 ERP năm 2027 dành cho doanh nghiệp phân phối dược phẩm, mỹ phẩm."
+>
+  <section class="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Liên hệ</p>
+      <h1 class="h2 mt-4">Đăng ký thử nghiệm Relay05 ERP</h1>
+      <p class="mt-5 text-lg text-muted">Để lại thông tin, nhà sáng lập Relay05 sẽ liên hệ lại trong vòng 2 ngày làm việc để trao đổi về doanh nghiệp của anh/chị.</p>
+      <div class="mt-10 card">
+        <p class="font-semibold">Liên hệ trực tiếp</p>
+        <p class="mt-2 text-muted">Võ Minh Chánh (Sam Võ) – Nhà sáng lập</p>
+        <p class="text-muted">Mọi yêu cầu gửi qua form sẽ đến trực tiếp nhà sáng lập.</p>
+      </div>
+    </div>
+    <SignupForm />
+  </section>
+</Base>

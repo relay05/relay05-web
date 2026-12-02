@@ -1,0 +1,261 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SignupForm from '../components/SignupForm.astro';
+import samVo from '../assets/sam-vo.jpg';
+
+const pains = [
+  { t: 'Hàng cận date, hết date mới phát hiện', d: 'Không theo dõi được từng lô, từng hạn dùng nên hàng bị hủy, bị trả về và mất tiền.' },
+  { t: 'Công nợ nhà thuốc, đại lý rối', d: 'Mỗi kênh một mức chiết khấu, một hạn thanh toán. Cuối tháng đối chiếu mất nhiều ngày.' },
+  { t: 'Số liệu nằm trong file Excel của từng người', d: 'Chủ doanh nghiệp không có con số kịp thời. Một người nghỉ việc là cả bộ phận chững lại.' },
+];
+
+const industries = [
+  {
+    id: 'duoc-pham',
+    tag: 'Dược phẩm',
+    title: 'Doanh nghiệp phân phối dược phẩm',
+    lead: 'Bán cho nhà thuốc, phòng khám, bệnh viện và nhà phân phối cấp 2.',
+    items: [
+      'Quản lý theo lô và hạn dùng; xuất kho theo nguyên tắc FEFO (First Expired, First Out – hàng hết hạn trước thì xuất trước).',
+      'Lưu số đăng ký, hạn hiệu lực của từng mặt hàng; cảnh báo trước khi hết hạn.',
+      'Hỗ trợ ghi chép kho theo tinh thần GSP (Good Storage Practice – Thực hành tốt bảo quản thuốc) và GDP (Good Distribution Practice – Thực hành tốt phân phối thuốc).',
+      'Truy được lô hàng đã giao cho khách nào khi cần thu hồi.',
+      'Công nợ, chiết khấu, chính sách giá theo từng kênh và từng khách hàng.',
+      'Theo dõi đội trình dược viên: tuyến, khách hàng, doanh số.',
+    ],
+  },
+  {
+    id: 'my-pham',
+    tag: 'Mỹ phẩm',
+    title: 'Doanh nghiệp mỹ phẩm: sản xuất, nhập khẩu, gia công',
+    lead: 'Từ nhãn hàng tự sản xuất, hàng nhập khẩu đến đơn vị nhận gia công.',
+    items: [
+      'Lưu phiếu công bố sản phẩm mỹ phẩm và thời hạn hiệu lực của từng sản phẩm.',
+      'Nhập khẩu: đơn mua hàng nước ngoài, theo dõi lô về, tính giá vốn gồm thuế, phí vận chuyển và các chi phí khác.',
+      'Sản xuất: định mức nguyên vật liệu, bao bì cho từng sản phẩm; lệnh sản xuất; theo dõi hao hụt.',
+      'OEM (Original Equipment Manufacturer – gia công cho thương hiệu khác): quản lý đơn gia công, nguyên liệu khách gửi, bao bì in riêng theo thương hiệu.',
+      'Bán hàng đa kênh: đại lý, spa, nhà thuốc, sàn thương mại điện tử.',
+      'Theo dõi lô và hạn dùng thành phẩm như với dược phẩm.',
+    ],
+  },
+];
+
+const modules = [
+  ['Mua hàng & nhập khẩu', 'Nhà cung cấp, đơn mua, lô hàng về, giá vốn.'],
+  ['Kho theo lô, hạn dùng', 'Nhập – xuất – tồn theo lô, FEFO, kiểm kê.'],
+  ['Bán hàng & phân phối', 'Đơn hàng, giá theo kênh, chiết khấu, giao hàng.'],
+  ['Khách hàng & công nợ', 'Hồ sơ nhà thuốc, đại lý; hạn mức và tuổi nợ.'],
+  ['Sản xuất & gia công', 'Định mức, lệnh sản xuất, đơn gia công OEM.'],
+  ['Nhân sự & KPI', 'Đội bán hàng, chỉ tiêu, kết quả theo tháng.'],
+  ['Báo cáo cho chủ doanh nghiệp', 'Doanh thu, lãi gộp, tồn kho, công nợ – trên điện thoại.'],
+  ['Trợ lý AI', 'Phát hiện bất thường, dự báo nhu cầu – sau khi dữ liệu đã chuẩn.'],
+];
+
+const layers = [
+  ['01 · DATA', 'Dữ liệu', 'Chính xác và có cấu trúc.'],
+  ['02 · PROCESS', 'Quy trình', 'Cách làm việc được chuẩn hóa.'],
+  ['03 · MANAGEMENT', 'Điều hành', 'Kiểm soát và ra quyết định.'],
+  ['04 · INTELLIGENCE', 'Trí tuệ nhân tạo', 'Phân tích, dự báo, gợi ý.'],
+];
+
+const plans = [
+  ['Community', 'Miễn phí chức năng cơ bản', 'Cho hộ kinh doanh, nhà phân phối nhỏ bắt đầu quản trị bằng dữ liệu.'],
+  ['Business', 'Thu phí theo năm', 'Cho doanh nghiệp vừa và nhỏ cần đủ mua hàng, kho, bán hàng, công nợ, nhân sự.'],
+  ['Enterprise', 'Theo phạm vi triển khai', 'Cho doanh nghiệp có nhiều kho, nhiều chi nhánh hoặc nhà máy.'],
+];
+
+const roadmap = [
+  ['Q1/2027', 'Hoàn thiện', 'Chuẩn hóa các phân hệ cốt lõi cho ngành dược, mỹ phẩm.'],
+  ['Q2/2027', 'Thử nghiệm', 'Dùng thử cùng 5–10 doanh nghiệp, đo hiệu quả thực tế.'],
+  ['Q3–Q4/2027', 'Ra mắt', 'Mở gói Community và Business khi đủ điều kiện.'],
+  ['2028+', 'Mở rộng', 'Thêm AI, kết nối sàn thương mại điện tử, ngành mới.'],
+];
+---
+<Base
+  title="Relay05 ERP – Phần mềm quản trị cho doanh nghiệp phân phối dược phẩm, mỹ phẩm"
+  description="Relay05 ERP giúp doanh nghiệp vừa và nhỏ ngành dược phẩm, mỹ phẩm (sản xuất, nhập khẩu, gia công OEM) quản lý lô, hạn dùng, kho, bán hàng, công nợ trên một nền tảng."
+>
+  <!-- HERO -->
+  <section class="bg-ink text-paper">
+    <div class="wrap grid gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+      <div>
+        <p class="eyebrow-dark">Relay05 ERP · Dược phẩm · Mỹ phẩm</p>
+        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Quản trị doanh nghiệp dược phẩm, mỹ phẩm bằng chính dữ liệu của mình.</h1>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Phần mềm quản trị (ERP) cho doanh nghiệp vừa và nhỏ tại Việt Nam: phân phối dược phẩm, nhập khẩu, sản xuất và gia công mỹ phẩm. Nắm từng lô hàng, từng hạn dùng, từng khoản công nợ – trên một hệ thống.</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/lien-he/" class="btn-accent text-[17px] px-7">Tham gia thử nghiệm 2027</a>
+          <a href="#giai-phap" class="btn-ghost text-[17px] px-7">Xem giải pháp</a>
+        </div>
+      </div>
+      <div class="border-t border-ink-line pt-6">
+        <p class="font-mono text-[13px] tracking-[0.08em] text-mist-2">BETTER DATA. BETTER BUSINESS.</p>
+        <p class="mt-1 text-[22px] font-semibold">Dữ liệu tốt hơn. Quản trị tốt hơn.</p>
+        <div class="mt-8 flex items-center gap-3" aria-hidden="true">
+          <span class="text-4xl font-extrabold text-mist-2">2005</span>
+          <span class="h-0.5 flex-1 bg-accent"></span>
+          <span class="size-3 rounded-full bg-accent"></span>
+          <span class="h-0.5 flex-1 bg-accent"></span>
+          <span class="text-4xl font-extrabold">2026</span>
+        </div>
+        <p class="mt-2 text-sm text-mist-2">Một ý tưởng quản trị được tiếp nối sau 21 năm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINS -->
+  <section class="wrap py-20 md:py-28">
+    <p class="eyebrow">Vấn đề quen thuộc</p>
+    <h2 class="h2 mt-4 max-w-3xl">Doanh nghiệp càng lớn, quản lý bằng Excel và Zalo càng hở.</h2>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {pains.map((p) => (
+        <div class="card">
+          <p class="text-xl font-bold">{p.t}</p>
+          <p class="mt-3 text-muted">{p.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="nganh" class="bg-white">
+    <div class="wrap py-20 md:py-28">
+      <p class="eyebrow">Ngành tập trung</p>
+      <h2 class="h2 mt-4 max-w-3xl">Làm sâu cho hai ngành, thay vì làm rộng cho mọi ngành.</h2>
+      <p class="mt-5 max-w-3xl text-lg text-muted">Dược phẩm và mỹ phẩm có chung những đòi hỏi khắt khe: lô hàng, hạn dùng, hồ sơ pháp lý từng sản phẩm, nhiều kênh bán. Relay05 được thiết kế quanh những đòi hỏi đó.</p>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {industries.map((ind) => (
+          <article id={ind.id} class="rounded-2xl border border-line p-7 md:p-9 scroll-mt-6">
+            <p class="eyebrow">{ind.tag}</p>
+            <h3 class="mt-3 text-2xl font-extrabold">{ind.title}</h3>
+            <p class="mt-2 text-muted">{ind.lead}</p>
+            <ul class="mt-6 divide-y divide-line">
+              {ind.items.map((it) => <li class="py-3.5 pl-6 relative before:absolute before:left-0 before:top-[1.35rem] before:size-2 before:rounded-full before:bg-accent">{it}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-muted">Các chức năng trên đang được phát triển và sẽ hoàn thiện dần theo lộ trình. Relay05 hỗ trợ ghi chép, lưu trữ hồ sơ; việc đáp ứng quy định pháp lý vẫn do doanh nghiệp chịu trách nhiệm.</p>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section id="giai-phap" class="wrap py-20 md:py-28 scroll-mt-6">
+    <p class="eyebrow">Giải pháp</p>
+    <h2 class="h2 mt-4 max-w-3xl">Một hệ thống nối liền từ lúc mua hàng đến lúc thu tiền.</h2>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {modules.map(([t, d], i) => (
+        <div class={i === modules.length - 1 ? 'rounded-2xl p-7 bg-ink text-paper' : 'card !p-7'}>
+          <p class={i === modules.length - 1 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{String(i + 1).padStart(2, '0')}</p>
+          <p class="mt-3 text-lg font-bold">{t}</p>
+          <p class={i === modules.length - 1 ? 'mt-2 text-mist' : 'mt-2 text-muted'}>{d}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-extrabold">ERP là nền tảng. AI là năng lực mở rộng.</h3>
+        <p class="mt-4 text-lg text-muted">ERP (Enterprise Resource Planning – hệ thống quản trị nguồn lực doanh nghiệp) chỉ phát huy khi dữ liệu và quy trình đáng tin cậy. Vì vậy Relay05 xây theo bốn tầng, từ dưới lên.</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {layers.map(([k, t, d], i) => (
+          <div class={i === 3 ? 'rounded-2xl p-6 bg-ink text-paper' : 'rounded-2xl p-6 border border-line'}>
+            <p class={i === 3 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{k}</p>
+            <p class="mt-3 text-xl font-bold">{t}</p>
+            <p class={i === 3 ? 'mt-1 text-mist' : 'mt-1 text-muted'}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="bg-white">
+    <div class="wrap py-20 md:py-28">
+      <p class="eyebrow">Gói dịch vụ dự kiến</p>
+      <h2 class="h2 mt-4 max-w-3xl">Bắt đầu nhỏ, mở rộng khi doanh nghiệp lớn lên.</h2>
+      <p class="mt-5 max-w-3xl text-lg text-muted">Mỗi doanh nghiệp có dữ liệu và quyền truy cập riêng biệt. Giá và phạm vi từng gói sẽ công bố sau giai đoạn thử nghiệm.</p>
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {plans.map(([n, p, d], i) => (
+          <div class={i === 1 ? 'rounded-2xl p-8 border-2 border-accent bg-paper' : 'rounded-2xl p-8 border border-line'}>
+            <p class="text-2xl font-extrabold">{n}</p>
+            <p class="mt-2 font-semibold text-accent-deep">{p}</p>
+            <p class="mt-3 text-muted">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="wrap py-20 md:py-28">
+    <p class="eyebrow">Câu chuyện Relay05</p>
+    <h2 class="h2 mt-4 max-w-3xl">Một bài toán quản trị từ năm 2005 vẫn còn nguyên giá trị hôm nay.</h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <div class="card">
+        <p class="text-5xl font-extrabold tracking-tight text-accent-deep">2005</p>
+        <p class="mt-3 text-xl font-bold">Ý tưởng GMS ra đời</p>
+        <p class="mt-3 text-muted">Người sáng lập khởi sự GMS (Global Management Solution) với mong muốn đưa công cụ quản trị đến tay người làm kinh doanh. Khi đó đường truyền chậm, lưu trữ và vận hành hệ thống còn rất đắt – ý tưởng đi trước điều kiện công nghệ.</p>
+      </div>
+      <div class="rounded-2xl p-8 bg-ink text-paper">
+        <p class="text-5xl font-extrabold tracking-tight text-accent">2026</p>
+        <p class="mt-3 text-xl font-bold">Relay05 tiếp nối</p>
+        <p class="mt-3 text-mist">Điện toán đám mây, điện thoại thông minh và AI đã thay đổi mọi điều kiện. Relay05 không dựng lại phần mềm cũ, mà tiếp nối khát vọng năm 2005 bằng công nghệ của thời đại mới.</p>
+      </div>
+    </div>
+    <dl class="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-3">
+      <div><dt class="text-2xl font-extrabold">Relay</dt><dd class="mt-1 text-muted">Tiếp nối, chuyển giao, kết nối kinh nghiệm quản trị.</dd></div>
+      <div><dt class="text-2xl font-extrabold text-accent-deep">05</dt><dd class="mt-1 text-muted">Dấu mốc năm 2005 – năm khởi nguồn của ý tưởng.</dd></div>
+      <div><dt class="text-2xl font-extrabold">ERP</dt><dd class="mt-1 text-muted">Enterprise Resource Planning – quản trị nguồn lực doanh nghiệp.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="lo-trinh" class="bg-ink text-paper scroll-mt-6">
+    <div class="wrap py-20 md:py-28">
+      <p class="eyebrow-dark">Lộ trình dự kiến</p>
+      <h2 class="h2 mt-4 max-w-3xl">Đi chắc từng bước: chất lượng trước, mở rộng sau.</h2>
+      <ol class="mt-14 grid gap-8 border-t-2 border-accent pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {roadmap.map(([q, t, d]) => (
+          <li>
+            <p class="text-xl font-extrabold">{q}</p>
+            <p class="mt-1 font-semibold text-accent">{t}</p>
+            <p class="mt-2 text-mist">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOUNDER TEASER -->
+  <section class="wrap py-20 md:py-28">
+    <div class="grid gap-10 md:grid-cols-[320px_1fr] md:items-center">
+      <Image src={samVo} alt="Võ Minh Chánh (Sam Võ), nhà sáng lập Relay05" width={640} class="w-full max-w-[320px] rounded-2xl" />
+      <div>
+        <p class="eyebrow">Nhà sáng lập</p>
+        <h2 class="h2 mt-4">Võ Minh Chánh (Sam Võ)</h2>
+        <p class="mt-5 text-lg text-muted max-w-2xl">Hơn 20 năm điều hành vận hành, chuỗi cung ứng và bán lẻ tại Việt Nam và Hoa Kỳ – từ Big C, VinMart+, Dussmann Vietnam đến doanh nghiệp nhập khẩu, phân phối thực phẩm bảo vệ sức khỏe Healthy Beauty Pharma. Relay05 đúc kết những bài toán anh đã trực tiếp giải quyết.</p>
+        <blockquote class="mt-6 border-l-4 border-accent pl-5 text-lg font-semibold">“Công nghệ phải giúp người kinh doanh quản trị tốt hơn, chứ không làm việc quản trị phức tạp hơn.”</blockquote>
+        <a href="/nha-sang-lap/" class="mt-8 inline-block font-bold text-accent-deep">Đọc thêm về nhà sáng lập →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP -->
+  <section id="dang-ky" class="bg-white">
+    <div class="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Chương trình thử nghiệm 2027</p>
+        <h2 class="h2 mt-4">Cùng xây dựng Relay05 từ những ngày đầu.</h2>
+        <p class="mt-5 text-lg text-muted">Relay05 tìm 5–10 doanh nghiệp dược phẩm, mỹ phẩm dùng thử trong năm 2027. Doanh nghiệp tham gia được hỗ trợ trực tiếp từ nhà sáng lập và được góp ý để phần mềm sát với cách mình vận hành.</p>
+        <ul class="mt-8 space-y-3 text-muted">
+          <li>✓&nbsp; Nhà sáng lập trực tiếp tìm hiểu quy trình của doanh nghiệp</li>
+          <li>✓&nbsp; Cùng thiết lập dữ liệu ban đầu</li>
+          <li>✓&nbsp; Góp ý trực tiếp vào tính năng trước khi ra mắt</li>
+        </ul>
+      </div>
+      <SignupForm />
+    </div>
+  </section>
+</Base>

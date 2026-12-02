@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import samVo from '../assets/sam-vo.jpg';
+
+const stats = [
+  ['20+', 'năm điều hành doanh nghiệp'],
+  ['1.400+', 'nhân sự từng dẫn dắt'],
+  ['200+', 'cửa hàng bán lẻ từng quản lý'],
+  ['25 triệu USD', 'doanh thu năm của doanh nghiệp từng điều hành'],
+];
+
+const career = [
+  ['P. Dussmann Vietnam (Tập đoàn Dussmann, Đức)', 'Director of COE (Center of Excellence – Trung tâm Chuẩn mực Vận hành); trước đó là Giám đốc Vận hành (Operations Director)', 'Hiện tại đảm nhận vai trò chiến lược: đưa vận hành của Dussmann Vietnam lên chuẩn mực toàn cầu của tập đoàn. Giai đoạn trước, anh điều hành vận hành toàn quốc mảng suất ăn, vệ sinh, quản lý cơ sở vật chất với hơn 1.400 nhân sự, kiêm mua hàng, kho vận.'],
+  ['Healthy Beauty Pharma', 'Giám đốc Vận hành (Operations Director)', 'Doanh nghiệp nhập khẩu, phân phối thực phẩm bảo vệ sức khỏe và sản phẩm chăm sóc sức khỏe đến nhà thuốc, bệnh viện, phòng khám, nhà phân phối và sàn thương mại điện tử. Phụ trách vận hành, chuỗi cung ứng, mua hàng, kho vận; làm việc với nhà sản xuất tại Mỹ, Ý, Úc.'],
+  ['Sam Nail Supply – Dallas, Hoa Kỳ', 'Tổng Giám đốc (General Manager)', 'Dự án liên doanh phát triển mô hình bán lẻ thực phẩm bảo vệ sức khỏe tại Mỹ, doanh thu năm trên 25 triệu USD; giảm 12% chi phí tồn kho nhờ tối ưu danh mục hàng.'],
+  ['VinCommerce (VinMart+)', 'Giám đốc Vận hành Vùng', 'Điều hành hơn 200 cửa hàng tiện lợi, hơn 700 nhân sự tại nhiều tỉnh thành.'],
+  ['Big C (Tập đoàn Casino, Pháp)', 'Giám đốc Siêu thị', 'Chịu trách nhiệm toàn bộ lãi lỗ của một đại siêu thị với khoảng 600 nhân sự.'],
+  ['San Miguel Beer Vietnam, Foster Beer', 'Nhân viên, Giám sát bán hàng', 'Phát triển mạng lưới nhà phân phối tại miền Trung và miền Đông Nam Bộ.'],
+];
+---
+<Base
+  title="Nhà sáng lập Võ Minh Chánh (Sam Võ) – Relay05 ERP"
+  description="Võ Minh Chánh (Sam Võ) – hơn 20 năm điều hành vận hành, chuỗi cung ứng, bán lẻ và phân phối sản phẩm sức khỏe tại Việt Nam và Hoa Kỳ; người sáng lập Relay05 ERP."
+>
+  <section class="bg-ink text-paper">
+    <div class="wrap grid gap-12 py-16 md:py-24 md:grid-cols-[1fr_380px] md:items-center">
+      <div>
+        <p class="eyebrow-dark">Nhà sáng lập Relay05</p>
+        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Võ Minh Chánh<br /><span class="text-mist-2">(Sam Võ)</span></h1>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Hơn 20 năm điều hành vận hành, thương mại và chuỗi cung ứng trong các ngành chăm sóc sức khỏe, bán lẻ, phân phối và dịch vụ quản lý cơ sở vật chất tại Việt Nam và Hoa Kỳ.</p>
+      </div>
+      <Image src={samVo} alt="Chân dung Võ Minh Chánh (Sam Võ)" width={760} class="w-full max-w-[380px] rounded-2xl" loading="eager" />
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20">
+    <dl class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map(([n, l]) => (
+        <div class="card !p-6">
+          <dt class="sr-only">{l}</dt>
+          <dd class="text-3xl md:text-4xl font-extrabold tracking-tight text-accent-deep">{n}</dd>
+          <dd class="mt-2 text-muted">{l}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap pb-16 md:pb-24 grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+    <div>
+      <p class="eyebrow">Vì sao là Relay05</p>
+      <h2 class="h2 mt-4">Từ người dùng phần mềm quản trị đến người xây dựng nó.</h2>
+    </div>
+    <div class="space-y-5 text-lg text-muted">
+      <p>Năm 2005, anh khởi sự GMS (Global Management Solution) với mong muốn người làm kinh doanh ở Việt Nam tiếp cận được công cụ quản trị. Công nghệ khi đó chưa cho phép, nhưng câu hỏi vẫn ở lại: làm sao để doanh nghiệp vừa và nhỏ quản trị chuyên nghiệp mà không tốn kém?</p>
+      <p>Hai mươi năm sau, qua nhiều vị trí điều hành – từ đại siêu thị, chuỗi cửa hàng tiện lợi, tập đoàn dịch vụ đa quốc gia đến doanh nghiệp nhập khẩu, phân phối sản phẩm sức khỏe – anh đã trực tiếp sống với những bài toán mà Relay05 muốn giải: hạn dùng, công nợ nhà thuốc, tồn kho, chỉ tiêu đội bán hàng, báo cáo cho chủ doanh nghiệp.</p>
+      <p>Relay05 là cách anh tiếp nối ý tưởng năm 2005, với công nghệ hôm nay và kinh nghiệm của hai thập kỷ quản trị.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="wrap py-16 md:py-24">
+      <p class="eyebrow">Hành trình nghề nghiệp</p>
+      <ol class="mt-10 divide-y divide-line border-y border-line">
+        {career.map(([c, r, d]) => (
+          <li class="grid gap-2 py-7 md:grid-cols-[1fr_1.6fr] md:gap-10">
+            <div>
+              <p class="text-xl font-bold">{c}</p>
+              <p class="mt-1 font-semibold text-accent-deep">{r}</p>
+            </div>
+            <p class="text-muted">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-line p-7">
+          <p class="eyebrow">Học vấn</p>
+          <p class="mt-3 font-bold">Thạc sĩ Quản trị Kinh doanh (MBA) – Solvay Brussels School of Economics &amp; Management, Bỉ</p>
+          <p class="mt-2 font-bold">Cử nhân Tiếng Anh – Đại học Ngoại ngữ Hà Nội</p>
+        </div>
+        <div class="rounded-2xl border border-line p-7">
+          <p class="eyebrow">Thế mạnh</p>
+          <p class="mt-3 text-muted">Điều hành tổng thể và lãi lỗ · Chuyển đổi, tái cấu trúc doanh nghiệp · Chuỗi cung ứng, mua hàng, kho vận · Triển khai KPI/OKR (Key Performance Indicator / Objectives and Key Results – chỉ số và mục tiêu đo lường kết quả) · Làm việc với đối tác Mỹ, Ý, Úc</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-24 text-center">
+    <h2 class="h2">Anh/chị muốn trao đổi về bài toán quản trị của doanh nghiệp mình?</h2>
+    <a href="/lien-he/" class="btn-accent mt-8 text-[17px] px-8">Đăng ký trao đổi với nhà sáng lập</a>
+  </section>
+</Base>

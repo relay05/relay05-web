@@ -1,0 +1,6 @@
+# Mọi địa chỉ phụ đều chuyển về tên miền chính relay05.vn (theo Project Master v0.3)
+https://www.relay05.vn/*      https://relay05.vn/:splat  301!
+https://relay05.com/*         https://relay05.vn/:splat  301!
+https://www.relay05.com/*     https://relay05.vn/:splat  301!
+https://relay05.com.vn/*      https://relay05.vn/:splat  301!
+https://www.relay05.com.vn/*  https://relay05.vn/:splat  301!
