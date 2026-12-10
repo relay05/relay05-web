@@ -23,7 +23,9 @@ const nav = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
@@ -34,13 +36,13 @@ const nav = [
     <meta name="theme-color" content="#0B1622" />
   </head>
   <body>
-    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent text-ink px-4 py-2 rounded">Bỏ qua menu</a>
+    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent-deep text-white px-4 py-2 rounded">Bỏ qua menu</a>
     <header class="bg-ink text-paper">
       <nav class="wrap flex flex-wrap items-center justify-between gap-4 py-5" aria-label="Menu chính">
-        <a href="/" class="text-2xl font-extrabold tracking-tight no-underline text-paper">Relay<span class="text-accent">05</span></a>
+        <a href="/" class="no-underline" aria-label="Relay05 – Trang chủ"><img src="/logo-nen-toi.svg" alt="Relay05" width="165" height="31" class="h-8 w-auto" /></a>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
           {nav.map((n) => <a href={n.href} class="text-mist no-underline hover:text-paper">{n.label}</a>)}
-          <a href="/lien-he/" class="btn-accent !min-h-11 !px-5 text-[15px]">Đăng ký thử nghiệm</a>
+          <a href="/lien-he/" class="btn-accent-dark !min-h-11 !px-5 text-[15px]">Đăng ký thử nghiệm</a>
         </div>
       </nav>
     </header>
@@ -52,7 +54,7 @@ const nav = [
     <footer class="border-t border-line">
       <div class="wrap grid gap-8 py-12 md:grid-cols-3 text-[15px] text-muted">
         <div>
-          <p class="text-xl font-extrabold text-ink">Relay<span class="text-accent-deep">05</span></p>
+          <p><img src="/logo-nen-sang.svg" alt="Relay05" width="138" height="26" class="h-7 w-auto" /></p>
           <p class="mt-2">Giải pháp quản trị doanh nghiệp theo chuẩn ngành, cho doanh nghiệp vừa và nhỏ tại Việt Nam: sản xuất, nhập khẩu, phân phối, bán lẻ.</p>
         </div>
         <div>
