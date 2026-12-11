@@ -66,3 +66,18 @@ const label = 'flex flex-col gap-1.5 text-sm text-mist';
   </button>
   {!MO_DANG_KY && <p class="text-sm text-mist">Danh sách chờ sẽ mở khi hệ thống sẵn sàng đón khách.</p>}
 </Container>
+<style>
+  :is(input, select, textarea):disabled {
+    opacity: 0.5;
+    background-color: #16263A;
+    cursor: not-allowed;
+  }
+
+  :is(input, textarea):disabled::placeholder { opacity: 0; }
+
+  input[type="checkbox"]:disabled {
+    appearance: none;
+    border: 1px solid var(--color-mist-2);
+    border-radius: 3px;
+  }
+</style>

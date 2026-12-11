@@ -3,9 +3,27 @@ import { MO_DANG_KY } from '../config/site';
 
 interface Props {
   class?: string;
+  closedClass?: string;
 }
-const { class: classes } = Astro.props;
+const { class: classes, closedClass = classes } = Astro.props;
 ---
 {MO_DANG_KY
   ? <a href="/lien-he/" class={classes}><slot /></a>
-  : <span aria-disabled="true" class:list={[classes, 'signup-closed']}>Sắp mở</span>}
+  : <span aria-disabled="true" class:list={[closedClass, 'signup-closed']}>Sắp mở</span>}
+<style>
+  .header-signup-status.signup-closed {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    color: var(--color-mist-2);
+    opacity: 1;
+  }
+
+  .header-signup-status::before {
+    content: "";
+    width: .375rem;
+    height: .375rem;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+</style>
