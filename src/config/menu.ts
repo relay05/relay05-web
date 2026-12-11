@@ -11,7 +11,7 @@ export const menu: MucMenu[] = [
     nhan: 'Các gói', duongDan: '/goi/', bat: false,
     con: [
       { nhan: 'Cơ bản', duongDan: '/goi/co-ban/', bat: false },
-      { nhan: 'Phân phối – Nhập khẩu', duongDan: '/goi/phan-phoi-nhap-khau/', bat: false },
+      { nhan: 'Phân phối – Nhập khẩu', duongDan: '/goi/phan-phoi-nhap-khau/', bat: true },
       { nhan: 'Sản xuất – Gia công (Sắp ra mắt)', duongDan: '/goi/san-xuat-gia-cong/', bat: false },
     ],
   },

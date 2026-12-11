@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import SignupLink from '../../components/SignupLink.astro';
+
+const comparisons = [
+  {
+    before: 'Cùng một mã hàng nhiều hạn dùng, kho nhìn tổng số mà bỏ sót lô sắp hết hạn.',
+    after: 'Danh sách cận hạn chỉ đúng lô, đúng kho, số còn.',
+  },
+  {
+    before: 'Hàng về nhiều đợt, tiền vận chuyển nằm ở chứng từ khác, chưa biết lô thực tốn bao nhiêu.',
+    after: 'Chi phí gom về đơn nhập và chia cho từng lô.',
+  },
+  {
+    before: 'Đại lý nhận hàng nhiều điểm, dò đơn trễ tiền mất thời gian.',
+    after: 'Cùng tra được đơn, điểm nhận và khoản còn phải thu.',
+  },
+];
+
+const features = [
+  ['Kho theo lô', 'Tồn từng lô, ngày hết hạn, danh sách cận hạn, tra nơi đã nhận lô', 'Không'],
+  ['Nhập khẩu', 'Đơn nhận nhiều đợt, chia chi phí đưa hàng về kho vào giá vốn từng lô', 'Không'],
+  ['Phân phối', 'Giá theo khách hoặc kênh, điểm nhận hàng, hàng trả về theo đơn', 'Không'],
+  ['Công nợ', 'Xếp nợ theo số ngày trễ, tra ngược về đơn', 'Không'],
+  ['Báo cáo', 'Lãi gộp theo nhóm hàng hoặc kênh, lô cận hạn, nợ quá hạn', 'Không'],
+  ['Nền chung', 'Danh mục hàng, nhập xuất, đơn hàng, sổ công nợ, nhân sự, xuất Excel, dùng trên điện thoại', 'Có'],
+];
+const industries = [
+  ['Dược', 'Phân biệt thuốc theo hoạt chất, hàm lượng, dạng dùng. Thu hồi một lô: tra điểm đã nhận, ghi số đã trả và số còn phải thu về.'],
+  ['Thực phẩm bảo vệ sức khỏe', 'Gắn phiên bản nhãn và nội dung giới thiệu với đúng sản phẩm, quy cách, lô; mở hồ sơ công bố để đối chiếu.'],
+  ['Mỹ phẩm', 'Phân biệt biến thể màu, mùi, dung tích; liên kết từng biến thể với mẫu nhãn và phiếu công bố.'],
+];
+---
+
+<Base
+  title="Gói Phân phối – Nhập khẩu | Relay05"
+  description="Theo dõi tồn kho theo lô, hạn dùng, chi phí nhập khẩu và công nợ đại lý với Relay05. Dùng thử miễn phí 3 tháng, không giới hạn người dùng."
+  enPath={null}
+>
+  <section class="bg-ink text-paper" aria-labelledby="package-title">
+    <div class="wrap pt-6 pb-14 md:pb-20">
+      <nav aria-label="Đường dẫn trang" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/#goi">Các gói</a>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow-dark">Dùng thử miễn phí 3 tháng</p>
+          <h1 id="package-title" class="hero-title">Gói Phân phối – Nhập khẩu</h1>
+          <p class="mt-5 max-w-xl text-lg text-mist md:text-xl">Theo từng lô từ lúc về kho đến tay đại lý, biết lô nào sắp hết hạn.</p>
+          <p class="mt-5 max-w-xl text-sm text-mist-2">Sau 3 tháng áp dụng phí thường niên theo doanh nghiệp · Không giới hạn người dùng.</p>
+        </div>
+        <div class="demo-screen">
+          <span class="play-symbol" aria-hidden="true"></span>
+          <p class="font-semibold">Video demo gói – sắp có</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="audience-title">
+    <div class="wrap section-space">
+      <h2 class="h2" id="audience-title">Hợp với ai?</h2>
+      <p class="mt-4 max-w-3xl text-lg text-muted">Nhà phân phối hoặc đơn vị nhập khẩu giao hàng cho nhiều đại lý, nhà thuốc, cửa hàng, chuỗi. Dấu hiệu cần gói: mua hàng, kho và người phụ trách khách phải cùng theo một lô qua nhiều lần nhận và giao.</p>
+      <div class="card-grid">
+        {comparisons.map(({ before, after }) => (
+          <dl class="comparison-card">
+            <div><dt class="text-muted">Trước</dt><dd>{before}</dd></div>
+            <div class="result"><dt class="text-accent-deep">Với Relay05</dt><dd>{after}</dd></div>
+          </dl>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-labelledby="features-title">
+    <div class="wrap section-space">
+      <h2 class="h2" id="features-title">Chức năng của gói</h2>
+      <table class="features-table" role="table" aria-labelledby="features-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Nhóm</th>
+            <th role="columnheader" scope="col">Làm được việc gì</th>
+            <th role="columnheader" scope="col">Có ở gói Cơ bản</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {features.map(([group, detail, basic]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{group}</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Làm được việc gì</span>{detail}</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Có ở gói Cơ bản</span>{basic}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-5 max-w-3xl text-sm text-muted">Kế toán, thuế, hóa đơn điện tử không nằm trong gói; kết nối phần mềm kế toán là phần mở rộng.</p>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="industries-title">
+    <div class="wrap section-space">
+      <h2 class="h2" id="industries-title">Phần riêng theo ngành</h2>
+      <div class="card-grid">
+        {industries.map(([name, detail]) => (
+          <article class="industry-card">
+            <h3 class="text-xl font-bold">{name}</h3>
+            <p class="mt-3 text-muted">{detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink text-paper" aria-labelledby="trial-title">
+    <div class="wrap section-space flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="h2" id="trial-title">Muốn dùng thử gói này?</h2>
+        <p class="mt-3 text-mist">Danh sách chờ sẽ mở khi hệ thống sẵn sàng.</p>
+      </div>
+      <SignupLink class="btn-accent" closedClass="header-signup-status">Đăng ký dùng thử</SignupLink>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-space { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  nav a:hover { text-decoration: underline; }
+  .hero-grid, .card-grid { display: grid; gap: 1.25rem; }
+  .hero-grid { align-items: center; gap: 2rem; }
+  .hero-title { margin-top: .9rem; max-width: 17ch; font-size: clamp(2.45rem, 4.5vw, 4.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+  .demo-screen { display: grid; place-content: center; justify-items: center; gap: .85rem; aspect-ratio: 16 / 9; border: 1px solid var(--color-ink-line); border-radius: 1rem; background: var(--color-ink-2); }
+  .play-symbol { display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border: 1px solid var(--color-mist-2); border-radius: 50%; }
+  .play-symbol::after { content: ""; margin-left: .18rem; border-block: .38rem solid transparent; border-left: .6rem solid var(--color-mist); }
+  .card-grid { margin-top: 2rem; }
+  .comparison-card { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--color-line); border-radius: .75rem; overflow: hidden; }
+  .comparison-card > div, .industry-card { padding: clamp(1.25rem, 2vw, 1.75rem); }
+  .comparison-card dt { font-size: .875rem; font-weight: 700; }
+  .comparison-card dd { margin-top: .4rem; }
+  .result, .industry-card { background: var(--color-paper); }
+  .industry-card { border-top: 3px solid var(--color-accent-deep); }
+  .features-table { margin-top: 2rem; width: 100%; text-align: left; background: white; }
+  .features-table th, .features-table td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .features-table thead { background: var(--color-ink); color: var(--color-paper); }
+  .features-table tbody th { color: var(--color-accent-deep); }
+  .cell-label { display: none; }
+  @media (min-width: 48rem) {
+    .hero-grid { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+    .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .features-table th:first-child { width: 20%; }
+    .features-table th:last-child { width: 21%; }
+  }
+  @media (max-width: 47.99rem) {
+    .features-table { display: block; background: transparent; }
+    .features-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .features-table tbody { display: grid; gap: .75rem; }
+    .features-table tbody tr { display: grid; gap: .7rem; padding: 1rem 1.25rem; border: 1px solid var(--color-line); border-radius: .75rem; background: white; }
+    .features-table tbody :is(th, td) { border: 0; padding: 0; }
+    .features-table tbody th { font-size: 1.15rem; }
+    .cell-label { display: block; color: var(--color-muted); font-size: .85rem; font-weight: 600; }
+  }
+</style>
