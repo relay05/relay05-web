@@ -1,0 +1,124 @@
+---
+const packages = [
+  {
+    id: 'co-ban', name: 'Cơ bản', status: 'Miễn phí lâu dài',
+    audience: 'Dành cho chủ cửa hàng cần theo dõi hàng, đơn và công nợ tại một điểm vận hành.',
+    features: [
+      'Cả đội dùng chung một danh mục hàng.',
+      'Theo dõi nhập, xuất và tồn theo mã hàng.',
+      'Xem số lượng đã giao và còn phải giao trên từng đơn.',
+      'Đối chiếu công nợ và các lần thanh toán của từng khách.',
+      'Xem doanh thu, tồn kho và công nợ theo kỳ.',
+    ],
+  },
+  {
+    id: 'phan-phoi-nhap-khau', name: 'Phân phối – Nhập khẩu', status: 'Dùng thử 3 tháng',
+    audience: 'Dành cho doanh nghiệp cần theo từng lô hàng. Gói có phần riêng cho dược, thực phẩm bảo vệ sức khỏe và mỹ phẩm. Sau 3 tháng dùng thử miễn phí, gói áp dụng phí thường niên.',
+    features: [
+      'Bao gồm mọi chức năng của gói Cơ bản.',
+      'Xem tồn từng lô, hạn dùng, danh sách cận hạn và nơi đã nhận lô.',
+      'Nhận hàng nhập khẩu nhiều đợt, chia chi phí vận chuyển và chi phí về kho để tính giá vốn từng lô.',
+      'Theo giá từng khách hoặc kênh, điểm nhận hàng và hàng trả về.',
+      'Tra công nợ theo số ngày trễ, đối chiếu về đơn hàng và xem lãi gộp theo kênh.',
+    ],
+  },
+  {
+    id: 'san-xuat-gia-cong', name: 'Sản xuất – Gia công', status: 'Sắp ra mắt',
+    audience: 'Gói dự kiến dành cho xưởng làm theo mẻ hoặc nhận gia công theo đơn.',
+    features: [
+      'Lập định mức nguyên liệu và bao bì cho từng mẻ.',
+      'Từ đơn gia công, lập lệnh sản xuất và ghi ngày hẹn giao.',
+      'Theo dõi nguyên liệu khách giao, lượng thực dùng và số còn lại.',
+      'Truy từ lô thành phẩm về mẻ và lô nguyên liệu đã dùng.',
+      'Đối chiếu hao hụt, giá thành từng mẻ và tiến độ giao thành phẩm.',
+    ],
+  },
+];
+---
+<div data-package-tabs>
+  <div class="tabs" role="tablist" aria-label="Chọn gói Relay05" hidden>
+    {packages.map((p, i) => (
+      <button type="button" role="tab" id={`tab-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'}
+        aria-controls={`panel-${p.id}`} tabindex={i === 0 ? 0 : -1}>
+        <strong>{p.name}</strong><span>{p.status}</span>
+      </button>
+    ))}
+  </div>
+  {packages.map(p => (
+    <div id={`panel-${p.id}`} class="package-panel" role="tabpanel" aria-labelledby={`tab-${p.id}`} tabindex="0">
+      <div>
+        <h3 class="text-2xl font-bold">{p.name}</h3>
+        <p class="mt-3 text-muted">{p.audience}</p>
+        <span aria-disabled="true" class="mt-5 inline-block text-sm font-semibold text-muted">Trang gói · Sắp có</span>
+      </div>
+      <ul class="features">
+        {p.features.map(feature => <li>{feature}</li>)}
+      </ul>
+    </div>
+  ))}
+</div>
+<p class="mt-5 text-sm text-muted">Cả 3 gói: không giới hạn người dùng, xuất dữ liệu ra Excel bất kỳ lúc nào, dùng được trên điện thoại.</p>
+
+<script>
+  const group = document.querySelector('[data-package-tabs]');
+  if (group) {
+    const tablist = group.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const narrow = window.matchMedia('(max-width: 47.99rem)');
+    const setOrientation = () => tablist.setAttribute('aria-orientation', narrow.matches ? 'vertical' : 'horizontal');
+    setOrientation();
+    narrow.addEventListener('change', setOrientation);
+
+    function select(index: number) {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', event => {
+        let next: number;
+        switch (event.key) {
+          case 'ArrowDown':
+            if (!narrow.matches) return;
+            next = (i + 1) % tabs.length; break;
+          case 'ArrowUp':
+            if (!narrow.matches) return;
+            next = (i + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight': next = (i + 1) % tabs.length; break;
+          case 'ArrowLeft': next = (i + tabs.length - 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+    select(0);
+    tablist.hidden = false;
+  }
+</script>
+<style>
+  .tabs:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [role="tab"] { display: grid; align-content: start; gap: .35rem; padding: 1.05rem clamp(.5rem, 2vw, 1.5rem); text-align: left; border-bottom: 3px solid var(--color-line); color: var(--color-muted); cursor: pointer; }
+  [role="tab"] strong { font-size: clamp(.9rem, 1.75vw, 1.2rem); line-height: 1.35; text-wrap: balance; }
+  [role="tab"] span { font-size: clamp(.75rem, 1.2vw, .9rem); }
+  [role="tab"][aria-selected="true"] { border-color: var(--color-accent-deep); color: var(--color-accent-deep); background: white; }
+  [role="tab"]:focus-visible { position: relative; z-index: 1; }
+  .package-panel:not([hidden]) { display: grid; gap: 1.6rem; padding: clamp(1.4rem, 3.5vw, 2.75rem); border: 1px solid var(--color-line); border-top: 0; background: white; }
+  .features { display: grid; gap: .65rem; align-content: start; list-style: disc; padding-left: 1.25rem; }
+  .features li::marker { color: var(--color-accent-deep); }
+  @media (min-width: 48rem) { .package-panel:not([hidden]) { grid-template-columns: .8fr 1.2fr; gap: 3rem; } }
+  @media (max-width: 47.99rem) {
+    .tabs:not([hidden]) { grid-template-columns: 1fr; }
+    [role="tab"] { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3rem; padding: .75rem 1rem; border-bottom-width: 1px; border-left: 3px solid transparent; }
+    [role="tab"][aria-selected="true"] { border-bottom-color: var(--color-line); }
+  }
+</style>

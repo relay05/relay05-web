@@ -1,304 +1,239 @@
 ---
-import SignupLink from '../components/SignupLink.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import PackageTabs from '../components/PackageTabs.astro';
 import SignupForm from '../components/SignupForm.astro';
+import SignupLink from '../components/SignupLink.astro';
 import samVo from '../assets/sam-vo.jpg';
+import { VIDEO_DEMO_ID } from '../config/site';
 
-const pains = [
-  { t: 'Hàng cận date, hết date mới phát hiện', d: 'Không theo dõi được từng lô, từng hạn dùng nên hàng bị hủy, bị trả về và mất tiền.' },
-  { t: 'Công nợ nhà thuốc, đại lý rối', d: 'Mỗi kênh một mức chiết khấu, một hạn thanh toán. Cuối tháng đối chiếu mất nhiều ngày.' },
-  { t: 'Số liệu nằm trong file Excel của từng người', d: 'Chủ doanh nghiệp không có con số kịp thời. Một người nghỉ việc là cả bộ phận chững lại.' },
+const questions = [
+  ['Còn bao nhiêu hàng, lô nào sắp hết hạn?', 'Xem tồn theo mã hàng, rồi kiểm tra từng lô cận hạn trong gói Phân phối – Nhập khẩu.'],
+  ['Đơn nào chưa giao đủ?', 'Đối chiếu số lượng khách đặt với số đã giao để biết chính xác phần còn thiếu.'],
+  ['Khách nào còn nợ, trễ bao lâu?', 'Tra số còn phải thu từng khách và lần về đơn đã quá hạn.'],
 ];
-
-const sectors = ['Dược phẩm', 'Thực phẩm bảo vệ sức khỏe', 'Mỹ phẩm', 'Hàng tiêu dùng', 'Ngành khác'];
-
-const industries = [
-  {
-    id: 'san-xuat',
-    tag: 'Sản xuất',
-    title: 'Sản xuất và gia công',
-    lead: 'Nhà máy tự sản xuất nhãn hàng riêng hoặc nhận gia công cho thương hiệu khác.',
-    items: [
-      'Định mức nguyên vật liệu, bao bì cho từng sản phẩm; lệnh sản xuất; theo dõi hao hụt.',
-      'OEM (Original Equipment Manufacturer – gia công cho thương hiệu khác): đơn gia công, nguyên liệu khách gửi, bao bì in riêng theo thương hiệu.',
-      'Quản lý lô và hạn dùng của nguyên liệu và thành phẩm.',
-    ],
-  },
-  {
-    id: 'nhap-khau',
-    tag: 'Nhập khẩu',
-    title: 'Nhập khẩu',
-    lead: 'Mua hàng từ nhà sản xuất nước ngoài để phân phối tại Việt Nam.',
-    items: [
-      'Đơn mua hàng nước ngoài, theo dõi từng lô hàng về.',
-      'Tính giá vốn gồm thuế, phí vận chuyển và các chi phí khác.',
-      'Lưu hồ sơ pháp lý từng sản phẩm (số đăng ký, phiếu công bố) và cảnh báo trước khi hết hiệu lực.',
-    ],
-  },
-  {
-    id: 'phan-phoi',
-    tag: 'Phân phối',
-    title: 'Phân phối',
-    lead: 'Cung ứng hàng cho nhà thuốc, đại lý, cửa hàng, phòng khám và nhà phân phối cấp 2.',
-    items: [
-      'Giá, chiết khấu và công nợ theo từng kênh, từng khách hàng.',
-      'Xuất kho theo FEFO (First Expired, First Out – hàng hết hạn trước thì xuất trước); truy được lô đã giao cho ai khi cần thu hồi.',
-      'Theo dõi đội kinh doanh: tuyến, khách hàng, doanh số.',
-    ],
-  },
-  {
-    id: 'ban-le',
-    tag: 'Cửa hàng',
-    title: 'Cửa hàng và chuỗi cửa hàng',
-    lead: 'Cửa hàng, chuỗi cửa hàng và gian hàng trên sàn thương mại điện tử.',
-    items: [
-      'Tồn kho từng cửa hàng, điều chuyển hàng giữa các cửa hàng.',
-      'Chương trình khuyến mãi, kinh doanh đa kênh, đồng bộ đơn từ sàn thương mại điện tử.',
-      'Báo cáo doanh thu, lãi gộp theo cửa hàng và mặt hàng.',
-    ],
-  },
+const comparison = [
+  ['Bỏ tiền ban đầu', 'Đầu tư máy chủ và phần mềm trước khi dùng.', 'Bắt đầu với gói Cơ bản miễn phí lâu dài.'],
+  ['Thời gian bắt đầu', 'Chờ lắp máy, cài đặt và thiết lập từ đầu.', 'Cùng Relay05 thiết lập từ bản mẫu của ngành.'],
+  ['Ai lo máy chủ', 'Doanh nghiệp tự vận hành máy chủ.', 'Relay05 phụ trách máy chủ.'],
+  ['Cập nhật', 'Cài phiên bản mới trên từng máy.', 'Mở trình duyệt để dùng phiên bản mới.'],
 ];
-
-const modules = [
-  ['Mua hàng & nhập khẩu', 'Nhà cung cấp, đơn mua, lô hàng về, giá vốn.'],
-  ['Kho theo lô, hạn dùng', 'Nhập – xuất – tồn theo lô, FEFO, kiểm kê.'],
-  ['Đơn hàng & phân phối', 'Đơn hàng, giá theo kênh, chiết khấu, giao hàng.'],
-  ['Khách hàng & công nợ', 'Hồ sơ nhà thuốc, đại lý; hạn mức và tuổi nợ.'],
-  ['Sản xuất & gia công', 'Định mức, lệnh sản xuất, đơn gia công OEM.'],
-  ['Nhân sự & KPI', 'Đội kinh doanh, chỉ tiêu, kết quả theo tháng.'],
-  ['Báo cáo cho chủ doanh nghiệp', 'Doanh thu, lãi gộp, tồn kho, công nợ – trên điện thoại.'],
-  ['Trợ lý AI', 'Phát hiện bất thường, dự báo nhu cầu – sau khi dữ liệu đã chuẩn.'],
+const levels = [
+  ['Báo cáo chủ doanh nghiệp', 'Doanh thu, tồn kho, công nợ theo kỳ.'],
+  ['Kiểm soát', 'Đối chiếu số liệu, nhận biết việc cần xử lý.'],
+  ['Quy trình chuẩn ngành', 'Thống nhất cách nhận hàng, giao hàng và thu tiền.'],
+  ['Dữ liệu gốc', 'Mã hàng, lô hàng, đơn hàng và phiếu thu.'],
 ];
-
-const layers = [
-  ['01 · DATA', 'Dữ liệu', 'Chính xác và có cấu trúc.'],
-  ['02 · PROCESS', 'Quy trình', 'Cách làm việc được chuẩn hóa.'],
-  ['03 · MANAGEMENT', 'Điều hành', 'Kiểm soát và ra quyết định.'],
-  ['04 · INTELLIGENCE', 'Trí tuệ nhân tạo', 'Phân tích, dự báo, gợi ý.'],
-];
-
 const steps = [
-  ['01', 'Tìm hiểu và đối chiếu chuẩn ngành', 'Ngồi cùng chủ doanh nghiệp để hiểu cách đang vận hành, rồi đối chiếu với chuẩn quản trị của ngành: dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…'],
-  ['02', 'Thiết kế quy trình', 'Thống nhất cách làm cho từng khâu: mua hàng, kho, đơn hàng, công nợ, báo cáo. Quy trình đúng trước, công cụ sau.'],
-  ['03', 'Dựng ERP theo nhu cầu', 'Chỉ dựng những phần doanh nghiệp thật sự cần, theo đúng quy trình đã thống nhất. Không bắt doanh nghiệp đổi theo phần mềm.'],
-  ['04', 'Vận hành và điều chỉnh', 'Cùng doanh nghiệp chạy thực tế, đo kết quả và điều chỉnh khi doanh nghiệp lớn lên hoặc thay đổi cách quản trị.'],
+  ['Xem demo, để lại thông tin', 'Xem cách hệ thống làm việc. Khi danh sách chờ mở, anh/chị có thể gửi nhu cầu của mình.'],
+  ['Hỗ trợ liên hệ', 'Relay05 trao đổi với anh/chị để hiểu quy trình hiện tại và việc cần làm trước.'],
+  ['Dựng từ bản mẫu ngành', 'Hai bên chọn phần phù hợp, thống nhất dữ liệu và người phụ trách.'],
+  ['Chạy và cải tiến', 'Cả đội dùng thử trong công việc hằng ngày rồi cùng điều chỉnh.'],
 ];
-
-const pricing = [
-  ['Chức năng cơ bản', 'Miễn phí lâu dài', 'Những phần quản trị nền tảng để doanh nghiệp bắt đầu làm việc trên dữ liệu.'],
-  ['Module nâng cao', 'Dùng thử miễn phí 3 tháng', 'Trải nghiệm phần nâng cao trên chính dữ liệu của doanh nghiệp trước khi quyết định.'],
-  ['Sau thời gian dùng thử', 'Phí thường niên', 'Module (phân hệ) nâng cao được thiết kế theo yêu cầu quản trị của chủ doanh nghiệp, tính phí theo năm.'],
+const commitments = [
+  ['Mã hóa', 'Bảo vệ dữ liệu bằng mã hóa.'],
+  ['Sao lưu hằng ngày', 'Tạo bản dự phòng mỗi ngày để có thể khôi phục dữ liệu.'],
+  ['Phân quyền theo việc', 'Mỗi người được xem và thực hiện phần việc được giao.'],
+  ['Nhật ký ai làm gì', 'Lưu dấu thao tác để truy lại người thực hiện và thời điểm.'],
+  ['Tải về bất kỳ lúc nào', 'Doanh nghiệp có thể xuất toàn bộ dữ liệu ra Excel.'],
 ];
-
-const roadmap = [
-  ['Q1/2027', 'Hoàn thiện', 'Xây bộ chuẩn quản trị và các phần cốt lõi cho ngành dược phẩm, thực phẩm bảo vệ sức khỏe.'],
-  ['Q2/2027', 'Thử nghiệm', 'Đồng hành cùng 5–10 doanh nghiệp, đo hiệu quả thực tế.'],
-  ['Q3–Q4/2027', 'Ra mắt', 'Mở chức năng cơ bản miễn phí và module nâng cao khi đủ điều kiện.'],
-  ['2028+', 'Mở rộng', 'Thêm AI, kết nối sàn thương mại điện tử, ngành mới.'],
+const faqs = [
+  ['Gói Cơ bản miễn phí lâu dài?', 'Có. Gói Cơ bản miễn phí lâu dài. Thời gian dùng thử 3 tháng áp dụng cho gói Phân phối – Nhập khẩu.'],
+  ['Có phải cài phần mềm không?', 'Anh/chị chỉ cần mở trình duyệt trên máy tính hoặc điện thoại để sử dụng.'],
+  ['Có giới hạn số người dùng?', 'Cả ba gói đều không giới hạn người dùng. Với gói có phí, phí tính theo doanh nghiệp.'],
+  ['Có thay được phần mềm kế toán?', 'Không. Kế toán, thuế và hóa đơn điện tử không nằm trong ba gói. Kết nối với phần mềm kế toán là phần mở rộng.'],
 ];
 ---
 <Base enPath={null}
   title="Relay05 – Cùng doanh nghiệp xây hệ thống quản trị đúng chuẩn ngành"
-  description="Relay05 trực tiếp cùng doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng xây hệ thống quản trị (ERP) vừa với nhu cầu thật, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng."
+  description="Relay05 cùng chủ doanh nghiệp dược, thực phẩm bảo vệ sức khỏe và phân phối xây hệ thống quản trị đúng chuẩn ngành. Tìm hiểu cách làm và ba gói Relay05."
 >
-  <!-- HERO -->
-  <section class="bg-ink text-paper">
-    <div class="wrap grid gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+  <section class="hero bg-ink text-paper" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
       <div>
-        <p class="eyebrow-dark">Relay05 · Sản xuất · Nhập khẩu · Phân phối · Cửa hàng</p>
-        <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Cùng anh/chị xây hệ thống quản trị đúng chuẩn ngành.</h1>
-        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Relay05 trực tiếp đồng hành với doanh nghiệp vừa và nhỏ – sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng – để xây ERP (Enterprise Resource Planning – hệ thống quản trị doanh nghiệp) vừa với cách chủ doanh nghiệp điều hành, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…</p>
-        <div class="mt-10 flex flex-wrap gap-3">
-          <SignupLink class="btn-accent text-[17px] px-7">Tham gia thử nghiệm 2027</SignupLink>
-          <a href="#cach-lam" class="btn-ghost text-[17px] px-7">Xem cách Relay05 làm</a>
+        <p class="eyebrow-dark">Dược · Thực phẩm bảo vệ sức khỏe · Phân phối</p>
+        <h1 id="hero-title">Cùng anh/chị xây hệ thống quản trị đúng chuẩn ngành.</h1>
+        <p class="hero-lead">Gói Cơ bản miễn phí lâu dài – gói nâng cao dùng thử 3 tháng. Chạy trên trình duyệt và điện thoại, không cần cài đặt.</p>
+        <div class="actions">
+          <a href="#demo" class="btn-accent">Xem demo 90 giây</a>
+          <a href="#goi" class="btn-ghost">Xem các gói</a>
         </div>
       </div>
-      <div class="border-t border-ink-line pt-6">
-        <div class="flex items-center gap-3">
-          <span class="text-4xl font-extrabold text-mist-2">2005</span>
-          <span class="h-0.5 flex-1 bg-accent"></span>
-          <span class="size-3 rounded-full bg-accent"></span>
-          <span class="h-0.5 flex-1 bg-accent"></span>
-          <span class="text-4xl font-extrabold">2026</span>
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="demo" class="bg-white" aria-label="Video demo">
+    <div class="wrap block-space">
+      <div class="demo-screen">
+        <div class="demo-center">
+          <span class="demo-symbol" aria-hidden="true"></span>
+          {VIDEO_DEMO_ID
+            ? <a class="btn-accent" href={`https://www.youtube.com/watch?v=${encodeURIComponent(VIDEO_DEMO_ID)}`}>Xem video demo</a>
+            : <h2 class="text-xl font-semibold sm:text-2xl">Video demo – sắp có</h2>}
         </div>
-        <p class="mt-2 text-sm text-mist-2">Một ý tưởng quản trị được tiếp nối sau 21 năm.</p>
       </div>
     </div>
   </section>
 
-  <!-- PAINS -->
-  <section class="wrap py-20 md:py-28">
-    <p class="eyebrow">Vấn đề quen thuộc</p>
-    <h2 class="h2 mt-4 max-w-3xl">Doanh nghiệp càng lớn, quản lý bằng Excel và Zalo càng hở.</h2>
-    <div class="mt-12 grid gap-4 md:grid-cols-3">
-      {pains.map((p) => (
-        <div class="card">
-          <p class="text-xl font-bold">{p.t}</p>
-          <p class="mt-3 text-muted">{p.d}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- INDUSTRIES -->
-  <section id="nganh" class="bg-white">
-    <div class="wrap py-20 md:py-28">
-      <p class="eyebrow">Doanh nghiệp phù hợp</p>
-      <h2 class="h2 mt-4 max-w-3xl">Từ sản xuất, nhập khẩu đến phân phối và vận hành cửa hàng.</h2>
-      <p class="mt-5 max-w-3xl text-lg text-muted">Relay05 dành cho doanh nghiệp vừa và nhỏ đi qua một hoặc nhiều khâu của chuỗi hàng hóa. Thế mạnh là những ngành hàng có đòi hỏi khắt khe về lô hàng, hạn dùng và hồ sơ pháp lý từng sản phẩm.</p>
-      <ul class="mt-8 flex flex-wrap gap-2" aria-label="Ngành hàng">
-        {sectors.map((s) => <li class="rounded-full border border-line bg-paper px-4 py-2 text-[15px] font-semibold">{s}</li>)}
-      </ul>
-      <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {industries.map((ind) => (
-          <article id={ind.id} class="rounded-2xl border border-line p-7 md:p-9 scroll-mt-6">
-            <p class="eyebrow">{ind.tag}</p>
-            <h3 class="mt-3 text-2xl font-extrabold">{ind.title}</h3>
-            <p class="mt-2 text-muted">{ind.lead}</p>
-            <ul class="mt-6 divide-y divide-line">
-              {ind.items.map((it) => <li class="py-3.5 pl-6 relative before:absolute before:left-0 before:top-[1.35rem] before:size-2 before:rounded-full before:bg-accent-deep">{it}</li>)}
-            </ul>
-          </article>
-        ))}
+  <section class="bg-paper" aria-labelledby="questions-title">
+    <div class="wrap block-space">
+      <h2 class="h2" id="questions-title">Ba câu hỏi của chủ doanh nghiệp</h2>
+      <div class="question-grid">
+        {questions.map(([q, answer]) => <article class="question-card"><h3>{q}</h3><p>{answer}</p></article>)}
       </div>
-      <p class="mt-6 text-sm text-muted">Với dược phẩm, Relay05 hỗ trợ ghi chép kho theo tinh thần GSP (Good Storage Practice – Thực hành tốt bảo quản thuốc) và GDP (Good Distribution Practice – Thực hành tốt phân phối thuốc). Các chức năng trên đang được phát triển và sẽ hoàn thiện dần theo lộ trình. Relay05 hỗ trợ ghi chép, lưu trữ hồ sơ; việc đáp ứng quy định pháp lý vẫn do doanh nghiệp chịu trách nhiệm.</p>
+      <table class="comparison">
+        <caption class="sr-only">So sánh cách triển khai ngày xưa và với Relay05</caption>
+        <thead><tr><td></td><th scope="col">Ngày xưa</th><th scope="col">Với Relay05</th></tr></thead>
+        <tbody>{comparison.map(([topic, old, now]) => (
+          <tr><th scope="row">{topic}</th><td><span class="cell-label" aria-hidden="true">Ngày xưa</span>{old}</td><td><span class="cell-label" aria-hidden="true">Với Relay05</span>{now}</td></tr>
+        ))}</tbody>
+      </table>
     </div>
   </section>
 
-  <!-- MODULES -->
-  <section id="giai-phap" class="wrap py-20 md:py-28 scroll-mt-6">
-    <p class="eyebrow">Giải pháp</p>
-    <h2 class="h2 mt-4 max-w-3xl">Chọn đúng phần doanh nghiệp cần, nối liền từ lúc mua hàng đến lúc thu tiền.</h2>
-    <p class="mt-5 max-w-3xl text-lg text-muted">Đây là những phần có thể xây cho doanh nghiệp. Mỗi doanh nghiệp chỉ dùng những phần phù hợp với ngành và cách quản trị của mình.</p>
-    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {modules.map(([t, d], i) => (
-        <div class={i === modules.length - 1 ? 'rounded-2xl p-7 bg-ink text-paper' : 'card !p-7'}>
-          <p class={i === modules.length - 1 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{String(i + 1).padStart(2, '0')}</p>
-          <p class="mt-3 text-lg font-bold">{t}</p>
-          <p class={i === modules.length - 1 ? 'mt-2 text-mist' : 'mt-2 text-muted'}>{d}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="mt-20 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+  <section class="bg-white" aria-labelledby="levels-title">
+    <div class="wrap block-space split">
       <div>
-        <h3 class="text-2xl md:text-3xl font-extrabold">Quy trình trước, công cụ sau. AI đến khi dữ liệu đã chuẩn.</h3>
-        <p class="mt-4 text-lg text-muted">ERP (Enterprise Resource Planning – hệ thống quản trị nguồn lực doanh nghiệp) chỉ phát huy khi dữ liệu và quy trình đáng tin cậy. Vì vậy Relay05 xây theo bốn tầng, từ dưới lên.</p>
+        <h2 id="levels-title" class="h2">Khung quản trị Relay05</h2>
+        <p class="intro">Từ dữ liệu gốc đến báo cáo, mỗi tầng giúp chủ doanh nghiệp lần ngược về công việc và con số phía sau.</p>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2">
-        {layers.map(([k, t, d], i) => (
-          <div class={i === 3 ? 'rounded-2xl p-6 bg-ink text-paper' : 'rounded-2xl p-6 border border-line'}>
-            <p class={i === 3 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{k}</p>
-            <p class="mt-3 text-xl font-bold">{t}</p>
-            <p class={i === 3 ? 'mt-1 text-mist' : 'mt-1 text-muted'}>{d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW WE WORK -->
-  <section id="cach-lam" class="bg-white scroll-mt-6">
-    <div class="wrap py-20 md:py-28">
-      <p class="eyebrow">Cách Relay05 làm việc</p>
-      <h2 class="h2 mt-4 max-w-3xl">Relay05 không giao phần mềm rồi để doanh nghiệp tự xoay xở.</h2>
-      <p class="mt-5 max-w-3xl text-lg text-muted">Phần mềm và ERP trên thị trường rất nhiều; khó nhất là chọn và dùng cho đúng. Relay05 cùng chủ doanh nghiệp đi qua bốn bước.</p>
-      <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {steps.map(([n, t, d], i) => (
-          <li class={i === 0 ? 'rounded-2xl p-7 bg-ink text-paper' : 'rounded-2xl p-7 border border-line'}>
-            <p class={i === 0 ? 'font-mono text-sm text-accent' : 'font-mono text-sm text-accent-deep'}>{n}</p>
-            <p class="mt-3 text-lg font-bold">{t}</p>
-            <p class={i === 0 ? 'mt-2 text-mist' : 'mt-2 text-muted'}>{d}</p>
-          </li>
+      <ol reversed class="stairs">
+        {levels.map(([title, detail], i) => (
+          <li><b aria-label={`Tầng ${4 - i}`}>{4 - i}</b><div><h3>{title}</h3><p>{detail}</p></div></li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section id="chi-phi" class="wrap py-20 md:py-28 scroll-mt-6">
-    <p class="eyebrow">Chi phí dự kiến</p>
-    <h2 class="h2 mt-4 max-w-3xl">Bắt đầu miễn phí. Trả phí khi thấy giá trị.</h2>
-    <div class="mt-12 grid gap-4 md:grid-cols-3">
-      {pricing.map(([n, p, d], i) => (
-        <div class={i === 0 ? 'rounded-2xl p-8 border-2 border-accent-deep' : 'rounded-2xl p-8 border border-line'}>
-          <p class="text-2xl font-extrabold">{n}</p>
-          <p class="mt-2 font-semibold text-accent-deep">{p}</p>
-          <p class="mt-3 text-muted">{d}</p>
-        </div>
-      ))}
+  <section id="goi" class="bg-paper" aria-labelledby="packages-title">
+    <div class="wrap block-space">
+      <h2 id="packages-title" class="h2 mb-8">Các gói Relay05</h2>
+      <PackageTabs />
     </div>
-    <p class="mt-6 text-sm text-muted">Mỗi doanh nghiệp có dữ liệu và quyền truy cập riêng biệt. Phạm vi chức năng cơ bản và mức phí cụ thể sẽ công bố khi ra mắt, sau giai đoạn thử nghiệm năm 2027.</p>
   </section>
 
-  <!-- STORY -->
-  <section class="bg-white"><div class="wrap py-20 md:py-28">
-    <p class="eyebrow">Câu chuyện Relay05</p>
-    <h2 class="h2 mt-4 max-w-3xl">Một bài toán quản trị từ năm 2005 vẫn còn nguyên giá trị hôm nay.</h2>
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
-      <div class="card">
-        <p class="text-5xl font-extrabold tracking-tight text-accent-deep">2005</p>
-        <p class="mt-3 text-xl font-bold">Ý tưởng GMS ra đời</p>
-        <p class="mt-3 text-muted">Người sáng lập khởi sự GMS (Global Management Solution) với mong muốn đưa công cụ quản trị đến tay người làm kinh doanh. Khi đó đường truyền chậm, lưu trữ và vận hành hệ thống còn rất đắt – ý tưởng đi trước điều kiện công nghệ.</p>
-      </div>
-      <div class="rounded-2xl p-8 bg-ink text-paper">
-        <p class="text-5xl font-extrabold tracking-tight text-accent">2026</p>
-        <p class="mt-3 text-xl font-bold">Relay05 tiếp nối</p>
-        <p class="mt-3 text-mist">Điện toán đám mây, điện thoại thông minh và AI đã thay đổi mọi điều kiện. Relay05 không dựng lại phần mềm cũ, mà tiếp nối khát vọng năm 2005 bằng công nghệ của thời đại mới.</p>
-      </div>
-    </div>
-    <dl class="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-2">
-      <div><dt class="text-2xl font-extrabold">Relay</dt><dd class="mt-1 text-muted">Tiếp nối, chuyển giao, kết nối kinh nghiệm quản trị.</dd></div>
-      <div><dt class="text-2xl font-extrabold text-accent-deep">05</dt><dd class="mt-1 text-muted">Dấu mốc năm 2005 – năm khởi nguồn của ý tưởng.</dd></div>
-    </dl>
-  </div></section>
-
-  <!-- ROADMAP -->
-  <section id="lo-trinh" class="bg-ink text-paper scroll-mt-6">
-    <div class="wrap py-20 md:py-28">
-      <p class="eyebrow-dark">Lộ trình dự kiến</p>
-      <h2 class="h2 mt-4 max-w-3xl">Đi chắc từng bước: chất lượng trước, mở rộng sau.</h2>
-      <ol class="mt-14 grid gap-8 border-t-2 border-accent pt-8 sm:grid-cols-2 lg:grid-cols-4">
-        {roadmap.map(([q, t, d]) => (
+  <section class="bg-white" aria-labelledby="steps-title">
+    <div class="wrap block-space">
+      <h2 id="steps-title" class="h2">4 bước cùng làm</h2>
+      <ol class="steps">
+        {steps.map(([title, detail], i) => (
           <li>
-            <p class="text-xl font-extrabold">{q}</p>
-            <p class="mt-1 font-semibold text-accent">{t}</p>
-            <p class="mt-2 text-mist">{d}</p>
+            <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3><p>{detail}</p>
+            {i === 0 && <SignupLink class="btn-accent" closedClass="header-signup-status">Để lại thông tin</SignupLink>}
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- FOUNDER TEASER -->
-  <section class="wrap py-20 md:py-28">
-    <div class="grid gap-10 md:grid-cols-[320px_1fr] md:items-center">
-      <Image src={samVo} alt="Sam Võ, nhà sáng lập Relay05" width={640} class="w-full max-w-[320px] rounded-2xl" />
+  <section class="bg-ink text-paper" aria-labelledby="safety-title">
+    <div class="wrap block-space split">
+      <div><p class="eyebrow-dark">Cam kết của Relay05</p><h2 id="safety-title" class="h2 mt-4">Dữ liệu an toàn</h2></div>
+      <ul class="commitments">
+        {commitments.map(([name, detail]) => <li><h3>{name}</h3><p>{detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="founder-title">
+    <div class="wrap block-space founder">
+      <Image src={samVo} width={432} alt="Chân dung Sam Võ" class="portrait" />
       <div>
-        <p class="eyebrow">Nhà sáng lập</p>
-        <h2 class="h2 mt-4">Sam Võ</h2>
-        <p class="mt-5 text-lg text-muted max-w-2xl">Hơn 20 năm điều hành vận hành, chuỗi cung ứng và hệ thống cửa hàng tại Việt Nam và Hoa Kỳ – từ Big C, VinMart+, Dussmann Vietnam đến doanh nghiệp nhập khẩu, phân phối thực phẩm bảo vệ sức khỏe Healthy Beauty Pharma. Relay05 đúc kết những bài toán anh đã trực tiếp giải quyết.</p>
-        <blockquote class="mt-6 border-l-4 border-accent-deep pl-5 text-lg font-semibold">“Công nghệ phải giúp người kinh doanh quản trị tốt hơn, chứ không làm việc quản trị phức tạp hơn.”</blockquote>
-        <a href="/nha-sang-lap/" class="mt-8 inline-block font-bold text-accent-deep">Đọc thêm về nhà sáng lập →</a>
+        <p class="eyebrow">Người sáng lập</p><h2 class="h2 mt-3" id="founder-title">Sam Võ</h2>
+        <p class="intro">Hơn 20 năm điều hành vận hành, thương mại và chuỗi cung ứng trong các ngành chăm sóc sức khỏe, kinh doanh chuỗi cửa hàng, phân phối và dịch vụ quản lý cơ sở vật chất tại Việt Nam và Hoa Kỳ.</p>
+        <a class="mt-5 inline-block font-semibold text-accent-deep underline underline-offset-4" href="/nha-sang-lap/">Xem thêm</a>
       </div>
     </div>
   </section>
 
-  <!-- SIGNUP -->
-  <section id="dang-ky" class="bg-white">
-    <div class="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-2">
-      <div>
-        <p class="eyebrow">Chương trình thử nghiệm 2027</p>
-        <h2 class="h2 mt-4">Cùng xây dựng Relay05 từ những ngày đầu.</h2>
-        <p class="mt-5 text-lg text-muted">Relay05 tìm 5–10 doanh nghiệp vừa và nhỏ dùng thử trong năm 2027. Doanh nghiệp tham gia được nhà sáng lập trực tiếp đồng hành để xây hệ thống quản trị sát với cách mình vận hành.</p>
-        <ul class="mt-8 space-y-3 text-muted">
-          <li>✓&nbsp; Nhà sáng lập trực tiếp tìm hiểu quy trình của doanh nghiệp</li>
-          <li>✓&nbsp; Cùng thiết lập dữ liệu ban đầu</li>
-          <li>✓&nbsp; Góp ý trực tiếp vào tính năng trước khi ra mắt</li>
-        </ul>
+  <section class="bg-paper" aria-labelledby="faq-title">
+    <div class="wrap block-space split">
+      <h2 id="faq-title" class="h2">Câu hỏi thường gặp</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-      <SignupForm />
+    </div>
+  </section>
+
+  <section id="dang-ky" class="bg-ink text-paper" aria-labelledby="try-title">
+    <div class="wrap block-space split signup">
+      <div><h2 class="h2" id="try-title">Sẵn sàng thử?</h2><a class="btn-accent mt-6" href="#demo">Xem demo gói</a></div>
+      <div class="form-frame"><SignupForm /></div>
     </div>
   </section>
 </Base>
+
+<style>
+  .block-space { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .split { display: grid; align-items: start; gap: 2rem; }
+  .hero-inner { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
+  .hero h1 { max-width: 19ch; margin-top: 1.15rem; font-size: clamp(2.35rem, 4.9vw, 4.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; text-wrap: balance; }
+  .hero-lead { max-width: 59ch; margin-top: 1.5rem; color: var(--color-mist); font-size: clamp(1rem, 1.5vw, 1.2rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .brand-mark { display: none; }
+  .demo-screen { display: grid; place-items: center; width: min(100%, 54rem); margin-inline: auto; aspect-ratio: 16 / 9; border: 1px solid var(--color-ink-line); border-radius: 1rem; background: var(--color-ink-2); color: var(--color-paper); }
+  .demo-center { display: grid; justify-items: center; gap: 1rem; padding: 1rem; }
+  .demo-symbol { display: grid; place-items: center; width: 3.5rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-mist-2); }
+  .demo-symbol::after { content: ""; margin-left: .25rem; border-block: .45rem solid transparent; border-left: .72rem solid var(--color-mist); }
+  .question-grid, .steps { display: grid; gap: 1rem; margin-top: 2rem; }
+  .question-card { padding: clamp(1.25rem, 2.4vw, 2rem); border-top: 3px solid var(--color-accent-deep); background: white; }
+  .question-card h3, .steps h3, .stairs h3, .commitments h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+  .question-card p, .steps p, .intro { margin-top: .75rem; color: var(--color-muted); }
+  .intro { max-width: 62ch; font-size: 1.1rem; }
+  .comparison { width: 100%; margin-top: 2rem; table-layout: fixed; text-align: left; }
+  .comparison td, .comparison th { padding: .85rem .65rem; vertical-align: top; border-bottom: 1px solid var(--color-line); overflow-wrap: break-word; }
+  .comparison th { font-weight: 600; }
+  .comparison thead td { width: 24%; }
+  .comparison thead th:last-child { color: var(--color-accent-deep); }
+  .cell-label { display: none; }
+  .stairs { display: grid; gap: .45rem; }
+  .stairs li { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.15rem; background: var(--color-paper); border-radius: .5rem; }
+  .stairs li:nth-child(1) { margin-left: 12%; background: var(--color-ink); color: white; }
+  .stairs li:nth-child(2) { margin-left: 8%; background: var(--color-accent-deep); color: white; }
+  .stairs li:nth-child(3) { margin-left: 4%; background: var(--color-mist); }
+  .stairs b, .step-number { font-family: var(--font-mono); font-size: 1.4rem; }
+  .stairs p { font-size: .9rem; }
+  .steps li { display: grid; gap: .6rem; align-content: start; padding: 1.25rem; border-top: 2px solid var(--color-line); }
+  .steps li:first-child { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); border-radius: .6rem; }
+  .steps li:first-child p { color: var(--color-mist); }
+  .steps li:first-child .step-number { color: var(--color-accent); }
+  .steps p { margin: 0; }
+  .step-number { color: var(--color-accent-deep); }
+  .commitments li { padding: 1rem 0; border-top: 1px solid var(--color-ink-line); }
+  .commitments p { margin-top: .25rem; color: var(--color-mist); }
+  .founder { display: grid; gap: 1.5rem; align-items: center; }
+  .portrait { width: clamp(7.5rem, 17vw, 14rem); aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; }
+  .faq details { border-top: 1px solid var(--color-line); }
+  .faq details:last-child { border-bottom: 1px solid var(--color-line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1.15rem 0; list-style: none; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; width: .5rem; height: .5rem; flex: none; margin-right: .35rem; border-right: 2px solid var(--color-accent-deep); border-bottom: 2px solid var(--color-accent-deep); transform: rotate(45deg); }
+  .faq details[open] summary::after { transform: rotate(225deg); }
+  .faq details p { padding-bottom: 1.2rem; color: var(--color-muted); }
+  .form-frame { min-width: 0; border: 1px solid var(--color-ink-line); border-radius: 1.5rem; }
+  @media (min-width: 48rem) {
+    .hero-inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .brand-mark { display: grid; width: 83%; max-width: 19rem; justify-self: center; }
+    .brand-mark i { display: block; width: 52%; aspect-ratio: 2; border-radius: 999px; }
+    .brand-mark i:first-child { margin-left: 48%; background: var(--color-accent); }
+    .brand-mark i:nth-child(2) { margin-left: 24%; background: var(--color-mist-2); }
+    .brand-mark i:last-child { background: white; }
+    .brand-mark i + i { margin-top: 2%; }
+    .question-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .founder { grid-template-columns: auto minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+    .split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); }
+    .comparison td, .comparison th { padding: 1rem 1.25rem; }
+  }
+  @media (max-width: 47.99rem) {
+    .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .comparison tbody, .comparison tr, .comparison td, .comparison th { display: block; }
+    .comparison tbody tr { padding: 1rem 0; border-top: 1px solid var(--color-line); }
+    .comparison td, .comparison th { border: 0; padding: .3rem 0; }
+    .comparison tbody th { font-size: 1.125rem; font-weight: 700; }
+    .cell-label { display: block; font-size: .85rem; font-weight: 600; color: var(--color-muted); }
+    .comparison td:last-child .cell-label { color: var(--color-accent-deep); }
+  }
+</style>
