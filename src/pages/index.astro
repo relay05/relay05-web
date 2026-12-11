@@ -1,4 +1,5 @@
 ---
+import SignupLink from '../components/SignupLink.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SignupForm from '../components/SignupForm.astro';
@@ -28,7 +29,7 @@ const industries = [
     id: 'nhap-khau',
     tag: 'Nhập khẩu',
     title: 'Nhập khẩu',
-    lead: 'Mua hàng từ nhà sản xuất nước ngoài về bán tại Việt Nam.',
+    lead: 'Mua hàng từ nhà sản xuất nước ngoài để phân phối tại Việt Nam.',
     items: [
       'Đơn mua hàng nước ngoài, theo dõi từng lô hàng về.',
       'Tính giá vốn gồm thuế, phí vận chuyển và các chi phí khác.',
@@ -39,21 +40,21 @@ const industries = [
     id: 'phan-phoi',
     tag: 'Phân phối',
     title: 'Phân phối',
-    lead: 'Bán cho nhà thuốc, đại lý, cửa hàng, phòng khám và nhà phân phối cấp 2.',
+    lead: 'Cung ứng hàng cho nhà thuốc, đại lý, cửa hàng, phòng khám và nhà phân phối cấp 2.',
     items: [
       'Giá, chiết khấu và công nợ theo từng kênh, từng khách hàng.',
       'Xuất kho theo FEFO (First Expired, First Out – hàng hết hạn trước thì xuất trước); truy được lô đã giao cho ai khi cần thu hồi.',
-      'Theo dõi đội bán hàng: tuyến, khách hàng, doanh số.',
+      'Theo dõi đội kinh doanh: tuyến, khách hàng, doanh số.',
     ],
   },
   {
     id: 'ban-le',
-    tag: 'Bán lẻ',
-    title: 'Bán lẻ',
-    lead: 'Cửa hàng, chuỗi cửa hàng và bán trên sàn thương mại điện tử.',
+    tag: 'Cửa hàng',
+    title: 'Cửa hàng và chuỗi cửa hàng',
+    lead: 'Cửa hàng, chuỗi cửa hàng và gian hàng trên sàn thương mại điện tử.',
     items: [
-      'Tồn kho từng cửa hàng, điều chuyển hàng giữa các điểm bán.',
-      'Chương trình khuyến mãi, bán đa kênh, đồng bộ đơn từ sàn thương mại điện tử.',
+      'Tồn kho từng cửa hàng, điều chuyển hàng giữa các cửa hàng.',
+      'Chương trình khuyến mãi, kinh doanh đa kênh, đồng bộ đơn từ sàn thương mại điện tử.',
       'Báo cáo doanh thu, lãi gộp theo cửa hàng và mặt hàng.',
     ],
   },
@@ -62,10 +63,10 @@ const industries = [
 const modules = [
   ['Mua hàng & nhập khẩu', 'Nhà cung cấp, đơn mua, lô hàng về, giá vốn.'],
   ['Kho theo lô, hạn dùng', 'Nhập – xuất – tồn theo lô, FEFO, kiểm kê.'],
-  ['Bán hàng & phân phối', 'Đơn hàng, giá theo kênh, chiết khấu, giao hàng.'],
+  ['Đơn hàng & phân phối', 'Đơn hàng, giá theo kênh, chiết khấu, giao hàng.'],
   ['Khách hàng & công nợ', 'Hồ sơ nhà thuốc, đại lý; hạn mức và tuổi nợ.'],
   ['Sản xuất & gia công', 'Định mức, lệnh sản xuất, đơn gia công OEM.'],
-  ['Nhân sự & KPI', 'Đội bán hàng, chỉ tiêu, kết quả theo tháng.'],
+  ['Nhân sự & KPI', 'Đội kinh doanh, chỉ tiêu, kết quả theo tháng.'],
   ['Báo cáo cho chủ doanh nghiệp', 'Doanh thu, lãi gộp, tồn kho, công nợ – trên điện thoại.'],
   ['Trợ lý AI', 'Phát hiện bất thường, dự báo nhu cầu – sau khi dữ liệu đã chuẩn.'],
 ];
@@ -79,7 +80,7 @@ const layers = [
 
 const steps = [
   ['01', 'Tìm hiểu và đối chiếu chuẩn ngành', 'Ngồi cùng chủ doanh nghiệp để hiểu cách đang vận hành, rồi đối chiếu với chuẩn quản trị của ngành: dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…'],
-  ['02', 'Thiết kế quy trình', 'Thống nhất cách làm cho từng khâu: mua hàng, kho, bán hàng, công nợ, báo cáo. Quy trình đúng trước, công cụ sau.'],
+  ['02', 'Thiết kế quy trình', 'Thống nhất cách làm cho từng khâu: mua hàng, kho, đơn hàng, công nợ, báo cáo. Quy trình đúng trước, công cụ sau.'],
   ['03', 'Dựng ERP theo nhu cầu', 'Chỉ dựng những phần doanh nghiệp thật sự cần, theo đúng quy trình đã thống nhất. Không bắt doanh nghiệp đổi theo phần mềm.'],
   ['04', 'Vận hành và điều chỉnh', 'Cùng doanh nghiệp chạy thực tế, đo kết quả và điều chỉnh khi doanh nghiệp lớn lên hoặc thay đổi cách quản trị.'],
 ];
@@ -97,19 +98,19 @@ const roadmap = [
   ['2028+', 'Mở rộng', 'Thêm AI, kết nối sàn thương mại điện tử, ngành mới.'],
 ];
 ---
-<Base
+<Base enPath={null}
   title="Relay05 – Cùng doanh nghiệp xây hệ thống quản trị đúng chuẩn ngành"
-  description="Relay05 trực tiếp cùng doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, bán lẻ xây hệ thống quản trị (ERP) vừa với nhu cầu thật, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng."
+  description="Relay05 trực tiếp cùng doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng xây hệ thống quản trị (ERP) vừa với nhu cầu thật, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng."
 >
   <!-- HERO -->
   <section class="bg-ink text-paper">
     <div class="wrap grid gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.6fr_1fr] lg:items-end">
       <div>
-        <p class="eyebrow-dark">Relay05 · Sản xuất · Nhập khẩu · Phân phối · Bán lẻ</p>
+        <p class="eyebrow-dark">Relay05 · Sản xuất · Nhập khẩu · Phân phối · Cửa hàng</p>
         <h1 class="mt-5 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">Cùng anh/chị xây hệ thống quản trị đúng chuẩn ngành.</h1>
-        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Relay05 trực tiếp đồng hành với doanh nghiệp vừa và nhỏ – sản xuất, nhập khẩu, phân phối, bán lẻ – để xây ERP (Enterprise Resource Planning – hệ thống quản trị doanh nghiệp) vừa với cách chủ doanh nghiệp điều hành, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…</p>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-mist">Relay05 trực tiếp đồng hành với doanh nghiệp vừa và nhỏ – sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng – để xây ERP (Enterprise Resource Planning – hệ thống quản trị doanh nghiệp) vừa với cách chủ doanh nghiệp điều hành, theo chuẩn quản trị của ngành dược phẩm, thực phẩm bảo vệ sức khỏe, hàng tiêu dùng…</p>
         <div class="mt-10 flex flex-wrap gap-3">
-          <a href="/lien-he/" class="btn-accent text-[17px] px-7">Tham gia thử nghiệm 2027</a>
+          <SignupLink class="btn-accent text-[17px] px-7">Tham gia thử nghiệm 2027</SignupLink>
           <a href="#cach-lam" class="btn-ghost text-[17px] px-7">Xem cách Relay05 làm</a>
         </div>
       </div>
@@ -144,7 +145,7 @@ const roadmap = [
   <section id="nganh" class="bg-white">
     <div class="wrap py-20 md:py-28">
       <p class="eyebrow">Doanh nghiệp phù hợp</p>
-      <h2 class="h2 mt-4 max-w-3xl">Từ sản xuất, nhập khẩu đến phân phối và bán lẻ.</h2>
+      <h2 class="h2 mt-4 max-w-3xl">Từ sản xuất, nhập khẩu đến phân phối và vận hành cửa hàng.</h2>
       <p class="mt-5 max-w-3xl text-lg text-muted">Relay05 dành cho doanh nghiệp vừa và nhỏ đi qua một hoặc nhiều khâu của chuỗi hàng hóa. Thế mạnh là những ngành hàng có đòi hỏi khắt khe về lô hàng, hạn dùng và hồ sơ pháp lý từng sản phẩm.</p>
       <ul class="mt-8 flex flex-wrap gap-2" aria-label="Ngành hàng">
         {sectors.map((s) => <li class="rounded-full border border-line bg-paper px-4 py-2 text-[15px] font-semibold">{s}</li>)}
@@ -277,7 +278,7 @@ const roadmap = [
       <div>
         <p class="eyebrow">Nhà sáng lập</p>
         <h2 class="h2 mt-4">Sam Võ</h2>
-        <p class="mt-5 text-lg text-muted max-w-2xl">Hơn 20 năm điều hành vận hành, chuỗi cung ứng và bán lẻ tại Việt Nam và Hoa Kỳ – từ Big C, VinMart+, Dussmann Vietnam đến doanh nghiệp nhập khẩu, phân phối thực phẩm bảo vệ sức khỏe Healthy Beauty Pharma. Relay05 đúc kết những bài toán anh đã trực tiếp giải quyết.</p>
+        <p class="mt-5 text-lg text-muted max-w-2xl">Hơn 20 năm điều hành vận hành, chuỗi cung ứng và hệ thống cửa hàng tại Việt Nam và Hoa Kỳ – từ Big C, VinMart+, Dussmann Vietnam đến doanh nghiệp nhập khẩu, phân phối thực phẩm bảo vệ sức khỏe Healthy Beauty Pharma. Relay05 đúc kết những bài toán anh đã trực tiếp giải quyết.</p>
         <blockquote class="mt-6 border-l-4 border-accent-deep pl-5 text-lg font-semibold">“Công nghệ phải giúp người kinh doanh quản trị tốt hơn, chứ không làm việc quản trị phức tạp hơn.”</blockquote>
         <a href="/nha-sang-lap/" class="mt-8 inline-block font-bold text-accent-deep">Đọc thêm về nhà sáng lập →</a>
       </div>

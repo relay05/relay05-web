@@ -1,0 +1,11 @@
+---
+import { MO_DANG_KY } from '../config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: classes } = Astro.props;
+---
+{MO_DANG_KY
+  ? <a href="/lien-he/" class={classes}><slot /></a>
+  : <span aria-disabled="true" class:list={[classes, 'signup-closed']}>Sắp mở</span>}

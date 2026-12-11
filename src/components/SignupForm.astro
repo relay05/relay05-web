@@ -1,38 +1,43 @@
 ---
-// Form do Netlify Forms nhận và lưu. Tên form "dang-ky-thu-nghiem" phải giữ nguyên.
+import { MO_DANG_KY } from '../config/site';
+
+// Giữ tên "dang-ky-thu-nghiem" khi mở lại trên Netlify.
+const formName = 'dang-ky-thu-nghiem';
+const Container = MO_DANG_KY ? 'form' : 'section';
+const formAttributes = MO_DANG_KY
+  ? { name: formName, method: 'POST', action: '/cam-on/', 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' }
+  : { 'aria-label': 'Danh sách chờ' };
 const field = 'w-full min-h-12 rounded-lg border border-ink-line bg-ink-2 px-4 text-base text-paper placeholder:text-mist-2';
 const label = 'flex flex-col gap-1.5 text-sm text-mist';
 ---
-<form
-  name="dang-ky-thu-nghiem"
-  method="POST"
-  action="/cam-on/"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+<Container
+  {...formAttributes}
   class="bg-ink text-paper rounded-3xl p-7 md:p-10 flex flex-col gap-4"
 >
-  <input type="hidden" name="form-name" value="dang-ky-thu-nghiem" />
-  <p class="hidden"><label>Không điền ô này: <input name="bot-field" /></label></p>
+  {MO_DANG_KY && <>
+    <input type="hidden" name="form-name" value={formName} />
+    <p class="hidden"><label>Không điền ô này: <input name="bot-field" /></label></p>
+  </>}
 
-  <p class="text-2xl font-bold">Đăng ký dùng thử</p>
+  <p class="text-2xl font-bold">{MO_DANG_KY ? 'Đăng ký dùng thử' : 'Danh sách chờ · Sắp mở'}</p>
   <label class={label}>Họ và tên *
-    <input class={field} type="text" name="ho-ten" autocomplete="name" required placeholder="Nguyễn Văn A" />
+    <input disabled={!MO_DANG_KY} class={field} type="text" name="ho-ten" autocomplete="name" required placeholder="Họ và tên của anh/chị" />
   </label>
   <label class={label}>Tên doanh nghiệp *
-    <input class={field} type="text" name="doanh-nghiep" autocomplete="organization" required placeholder="Công ty / hộ kinh doanh" />
+    <input disabled={!MO_DANG_KY} class={field} type="text" name="doanh-nghiep" autocomplete="organization" required placeholder="Công ty / hộ kinh doanh" />
   </label>
   <div class="grid gap-4 sm:grid-cols-2">
     <label class={label}>Hoạt động chính
-      <select class={field} name="hoat-dong">
+      <select disabled={!MO_DANG_KY} class={field} name="hoat-dong">
         <option>Sản xuất, gia công</option>
         <option>Nhập khẩu</option>
         <option>Phân phối</option>
-        <option>Bán lẻ</option>
+        <option>Kinh doanh tại cửa hàng</option>
         <option>Khác</option>
       </select>
     </label>
     <label class={label}>Ngành hàng
-      <select class={field} name="nganh-hang">
+      <select disabled={!MO_DANG_KY} class={field} name="nganh-hang">
         <option>Dược phẩm</option>
         <option>Thực phẩm bảo vệ sức khỏe</option>
         <option>Mỹ phẩm</option>
@@ -43,18 +48,21 @@ const label = 'flex flex-col gap-1.5 text-sm text-mist';
   </div>
   <div class="grid gap-4 sm:grid-cols-2">
     <label class={label}>Số điện thoại *
-      <input class={field} type="tel" name="dien-thoai" autocomplete="tel" required placeholder="09xx xxx xxx" />
+      <input disabled={!MO_DANG_KY} class={field} type="tel" name="dien-thoai" autocomplete="tel" required placeholder="09xx xxx xxx" />
     </label>
     <label class={label}>Email
-      <input class={field} type="email" name="email" autocomplete="email" placeholder="ban@congty.vn" />
+      <input disabled={!MO_DANG_KY} class={field} type="email" name="email" autocomplete="email" placeholder="ten@example.com" />
     </label>
   </div>
   <label class={label}>Doanh nghiệp anh/chị đang gặp khó khăn gì nhất?
-    <textarea class={`${field} py-3 min-h-28`} name="nhu-cau" rows="3" placeholder="Ví dụ: khó kiểm soát hạn dùng, công nợ nhà thuốc, báo cáo chậm…"></textarea>
+    <textarea disabled={!MO_DANG_KY} class={`${field} py-3 min-h-28`} name="nhu-cau" rows="3" placeholder="Ví dụ: khó kiểm soát hạn dùng, công nợ nhà thuốc, báo cáo chậm…"></textarea>
   </label>
   <label class="flex items-start gap-3 text-sm text-mist">
-    <input type="checkbox" name="dong-y" value="co" required class="mt-1 size-5 accent-[#1E5283]" />
+    <input disabled={!MO_DANG_KY} type="checkbox" name="dong-y" value="co" required class="mt-1 size-5 accent-[#1E5283]" />
     <span>Tôi đồng ý để Relay05 dùng thông tin trên để liên hệ về chương trình thử nghiệm, theo <a href="/chinh-sach-bao-mat/" class="text-accent">Chính sách bảo mật thông tin</a>.</span>
   </label>
-  <button type="submit" class="btn-accent mt-2 text-[17px] cursor-pointer">Gửi đăng ký</button>
-</form>
+  <button type={MO_DANG_KY ? 'submit' : 'button'} disabled={!MO_DANG_KY} class="btn-accent mt-2 text-[17px] enabled:cursor-pointer disabled:opacity-60">
+    {MO_DANG_KY ? 'Gửi đăng ký' : 'Sắp mở'}
+  </button>
+  {!MO_DANG_KY && <p class="text-sm text-mist">Danh sách chờ sẽ mở khi hệ thống sẵn sàng đón khách.</p>}
+</Container>
