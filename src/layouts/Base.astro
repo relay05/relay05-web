@@ -42,7 +42,7 @@ const nav = [
         <a href="/" class="no-underline" aria-label="Relay05 – Trang chủ"><img src="/logo-nen-toi.svg" alt="Relay05" width="165" height="31" class="h-8 w-auto" /></a>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
           {nav.map((n) => <a href={n.href} class="text-mist no-underline hover:text-paper">{n.label}</a>)}
-          <a href="/lien-he/" class="btn-accent-dark !min-h-11 !px-5 text-[15px]">Đăng ký thử nghiệm</a>
+          <a href="/lien-he/" class="btn-accent !min-h-11 !px-5 text-[15px]">Đăng ký thử nghiệm</a>
         </div>
       </nav>
     </header>
@@ -71,7 +71,7 @@ const nav = [
           <p><a href="/lien-he/">Đăng ký dùng thử</a></p>
         </div>
       </div>
-      <div class="wrap pb-10 text-sm text-muted">© {new Date().getFullYear()} Relay05. Better Data. Better Business.</div>
+      <div class="wrap pb-10 text-[14px] leading-[21px] font-normal text-muted">© {new Date().getFullYear()} Relay05. Better Data. Better Business.</div>
     </footer>
   </body>
 </html>
