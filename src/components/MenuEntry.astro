@@ -1,0 +1,16 @@
+---
+import type { MucMenu } from '../config/menu';
+interface Props { item: MucMenu }
+const { item } = Astro.props;
+---
+<li class="menu-entry">
+  {item.bat
+    ? <a href={item.duongDan} aria-current={Astro.url.pathname === item.duongDan ? 'page' : undefined}>{item.nhan}</a>
+    : <span class="unavailable" aria-disabled="true">{item.nhan} <small>Sắp có</small></span>}
+  {item.con && item.con.length > 0 && (
+    <details class="submenu">
+      <summary aria-label={`Danh sách mục con của ${item.nhan}`}><span aria-hidden="true">⌄</span></summary>
+      <ul>{item.con.map(child => <Astro.self item={child} />)}</ul>
+    </details>
+  )}
+</li>

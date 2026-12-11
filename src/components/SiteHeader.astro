@@ -1,0 +1,52 @@
+---
+import { menu } from '../config/menu';
+import MenuEntry from './MenuEntry.astro';
+import SignupLink from './SignupLink.astro';
+
+interface Props {
+  viPath: string;
+  enPath: string | null;
+}
+const { viPath, enPath } = Astro.props;
+const isEnglish = enPath !== null && Astro.currentLocale === 'en';
+---
+<header class="bg-ink text-paper">
+  <div class="wrap py-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <a href="/" aria-label="Relay05 – Trang chủ"><img src="/logo-nen-toi.svg" alt="Relay05" width="165" height="31" class="h-8 w-auto" /></a>
+      <div class="flex items-center gap-3 sm:gap-6">
+        <nav class="language" aria-label="Ngôn ngữ">
+          <a href={viPath} lang="vi" hreflang="vi" aria-label="Tiếng Việt" aria-current={!isEnglish && Astro.url.pathname === viPath ? 'page' : undefined}>VI</a>
+          <span aria-hidden="true">|</span>
+          {enPath
+            ? <a href={enPath} lang="en" hreflang="en" aria-label="English" aria-current={isEnglish ? 'page' : undefined}>EN</a>
+            : <span aria-disabled="true" class="unavailable">EN <small>Sắp có</small></span>}
+        </nav>
+        <SignupLink class="btn-accent !min-h-9 !px-3 text-sm sm:!px-5">Đăng ký thử nghiệm</SignupLink>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Menu chính">
+      <details open data-site-menu>
+        <summary class="menu-toggle">Menu <span aria-hidden="true">⌄</span></summary>
+        <ul class="menu-list">{menu.map(item => <MenuEntry item={item} />)}</ul>
+      </details>
+    </nav>
+  </div>
+</header>
+<script>
+  const navigation = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
+  if (navigation) {
+    const desktop = window.matchMedia('(min-width: 68rem)');
+    const syncMenu = () => { navigation.open = desktop.matches; };
+    syncMenu();
+    desktop.addEventListener('change', syncMenu);
+    navigation.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const openMenu = navigation.querySelector<HTMLDetailsElement>('.submenu[open]') ?? (!desktop.matches ? navigation : null);
+      if (openMenu) {
+        openMenu.open = false;
+        openMenu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

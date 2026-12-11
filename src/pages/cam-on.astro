@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { MO_DANG_KY } from '../config/site';
 ---
-<Base title="Cảm ơn anh/chị đã đăng ký – Relay05" description="Relay05 đã nhận thông tin đăng ký." noindex>
+<Base enPath={null} title={MO_DANG_KY ? 'Cảm ơn anh/chị đã đăng ký – Relay05' : 'Danh sách chờ – Relay05'} description={MO_DANG_KY ? 'Relay05 đã nhận thông tin đăng ký.' : 'Danh sách chờ sẽ mở khi hệ thống sẵn sàng đón khách.'} noindex>
   <section class="wrap py-24 md:py-32 text-center">
-    <p class="eyebrow">Đã nhận thông tin</p>
-    <h1 class="h2 mt-4">Cảm ơn anh/chị đã đăng ký.</h1>
-    <p class="mt-5 text-lg text-muted max-w-xl mx-auto">Relay05 sẽ liên hệ lại trong vòng 2 ngày làm việc.</p>
+    <p class="eyebrow">{MO_DANG_KY ? 'Đã nhận thông tin' : 'Danh sách chờ'}</p>
+    <h1 class="h2 mt-4">{MO_DANG_KY ? 'Cảm ơn anh/chị đã đăng ký.' : 'Sắp mở'}</h1>
+    <p class="mt-5 text-lg text-muted max-w-xl mx-auto">{MO_DANG_KY ? 'Relay05 sẽ liên hệ lại trong vòng 2 ngày làm việc.' : 'Danh sách chờ sẽ mở khi hệ thống sẵn sàng đón khách.'}</p>
     <a href="/" class="btn-accent mt-10">Về trang chủ</a>
   </section>
 </Base>

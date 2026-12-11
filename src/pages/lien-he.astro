@@ -1,21 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { MO_DANG_KY } from '../config/site';
 import SignupForm from '../components/SignupForm.astro';
 ---
-<Base
-  title="Đăng ký thử nghiệm Relay05"
-  description="Đăng ký tham gia chương trình thử nghiệm Relay05 năm 2027 dành cho doanh nghiệp vừa và nhỏ sản xuất, nhập khẩu, phân phối, bán lẻ."
+<Base enPath={null}
+  title={MO_DANG_KY ? 'Đăng ký thử nghiệm Relay05' : 'Liên hệ Relay05'}
+  description="Thông tin liên hệ trực tiếp với nhà sáng lập Relay05 và chương trình thử nghiệm."
 >
   <section class="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-2">
     <div>
       <p class="eyebrow">Liên hệ</p>
-      <h1 class="h2 mt-4">Đăng ký thử nghiệm Relay05</h1>
-      <p class="mt-5 text-lg text-muted">Để lại thông tin, nhà sáng lập Relay05 sẽ liên hệ lại trong vòng 2 ngày làm việc để trao đổi về doanh nghiệp của anh/chị.</p>
+      <h1 class="h2 mt-4">{MO_DANG_KY ? 'Đăng ký thử nghiệm Relay05' : 'Trao đổi với Relay05'}</h1>
+      <p class="mt-5 text-lg text-muted">{MO_DANG_KY ? 'Để lại thông tin, nhà sáng lập Relay05 sẽ liên hệ lại trong vòng 2 ngày làm việc để trao đổi về doanh nghiệp của anh/chị.' : 'Anh/chị có thể trao đổi trực tiếp với nhà sáng lập qua email.'}</p>
       <div class="mt-10 card">
         <p class="font-semibold">Liên hệ trực tiếp</p>
         <p class="mt-2 text-muted">Sam Võ – Nhà sáng lập</p>
         <p class="text-muted">Email: <a href="mailto:contact@relay05.vn" class="text-ink">contact@relay05.vn</a></p>
-        <p class="text-muted">Mọi yêu cầu gửi qua form hoặc email sẽ đến trực tiếp nhà sáng lập.</p>
+        {MO_DANG_KY && <p class="text-muted">Mọi yêu cầu gửi qua form hoặc email sẽ đến trực tiếp nhà sáng lập.</p>}
       </div>
     </div>
     <SignupForm />
