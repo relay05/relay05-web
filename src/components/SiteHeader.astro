@@ -37,9 +37,27 @@ const isEnglish = enPath !== null && Astro.currentLocale === 'en';
   const navigation = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
   if (navigation) {
     const desktop = window.matchMedia('(min-width: 68rem)');
-    const syncMenu = () => { navigation.open = desktop.matches; };
-    syncMenu();
-    desktop.addEventListener('change', syncMenu);
+    const closeSubmenus = () => {
+      navigation.querySelectorAll<HTMLDetailsElement>('.submenu[open]').forEach(submenu => {
+        submenu.open = false;
+      });
+    };
+    const resetMenu = () => {
+      closeSubmenus();
+      navigation.open = desktop.matches;
+    };
+    resetMenu();
+    desktop.addEventListener('change', resetMenu);
+
+    navigation.addEventListener('toggle', () => {
+      if (!navigation.open) closeSubmenus();
+    });
+    document.addEventListener('click', event => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (!navigation.contains(target) || target.closest('a[href]')) resetMenu();
+    });
+
     navigation.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       const openMenu = navigation.querySelector<HTMLDetailsElement>('.submenu[open]') ?? (!desktop.matches ? navigation : null);
