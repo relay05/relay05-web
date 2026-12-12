@@ -1,0 +1,31 @@
+---
+import Plan from './_Plan.astro';
+
+const comparisons = [
+  ['Two people use different names for the same product, so the stock count is off at the end of the day.', 'Everyone uses the same product code.'],
+  ['When a customer asks if the order arrived in full, the person who took it has to call the warehouse.', 'Open the order to see which items are still due.'],
+  ['When a customer pays in installments, the owner has to search through messages to find the balance.', 'Each customer’s account shows the amount due, payments received and the balance left.'],
+];
+const features = [
+  ['Products', 'Share one catalog with product codes, names, units of measure and pack sizes'],
+  ['Inventory', 'Record stock coming in and going out, and check the balance by product code'],
+  ['Purchasing', 'Record the supplier, the quantity ordered and the quantity received'],
+  ['Orders', 'Create customer orders and track quantities delivered and still due'],
+  ['Receivables', 'See each customer’s contact details, amounts due, payments received and outstanding balance'],
+  ['Staff', 'List employees and departments and assign responsibilities'],
+  ['Reports', 'Review revenue, stock and receivables by period'],
+  ['Shared features', 'Give each person an account, assign access by role, export all data to Excel and use Relay05 on a phone'],
+];
+---
+<Plan
+  viPath="/goi/co-ban/"
+  title="Basic"
+  status="Free for the long term"
+  lead="Open Relay05 to see how much stock is left, which orders are still due and which customers owe you money."
+  note="Unlimited users · Works in your browser and on your phone."
+  audience="Household businesses, stores and small businesses with one main location. The owner still tracks orders, checks stock and reminds customers to pay."
+  comparisons={comparisons}
+  features={features}
+>
+  <p class="mt-3 max-w-3xl text-sm text-muted">Businesses in pharmaceuticals or health supplements that need to track lots and expiry dates should start with <a class="font-semibold text-accent-deep underline underline-offset-4" href="/en/plans/distribution-import/">Distribution – Import</a>.</p>
+</Plan>

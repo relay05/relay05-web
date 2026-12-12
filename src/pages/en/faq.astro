@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Frequently asked questions | Relay05"
+  description="Is Basic really free? What happens after the 3-month trial? Is there a limit on the number of users?"
+  lang="en"
+  viPath="/cau-hoi-thuong-gap/"
+  enPath="/en/faq/"
+>
+  <div class="bg-ink text-paper">
+    <div class="wrap pt-6 pb-14 md:pb-20">
+      <nav aria-label="Breadcrumb" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/en/" class="hover:underline">Home</a><span aria-hidden="true">/</span><span aria-current="page">Frequently asked questions</span>
+      </nav>
+      <h1 class="text-[clamp(2.45rem,4.5vw,4.25rem)] leading-tight font-extrabold tracking-tight text-balance">Frequently asked questions</h1>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="wrap py-12 md:py-20">
+      <details>
+        <summary>Is Basic really free?</summary>
+        <p>Yes. Free for the long term.</p>
+      </details>
+      <details>
+        <summary>What happens after the 3-month trial?</summary>
+        <p>Your business can pay the annual fee to continue or stop using the advanced features. You can still use Basic and keep all your data.</p>
+      </details>
+      <details>
+        <summary>How much is the annual fee?</summary>
+        <p>Pricing has not been announced yet. Relay05 will let you know before your trial ends.</p>
+      </details>
+      <details>
+        <summary>Is there a limit on the number of users?</summary>
+        <p>No. Paid plans are billed per business, regardless of the number of users.</p>
+      </details>
+      <details>
+        <summary>Can Relay05 replace accounting and e-invoicing software?</summary>
+        <p>No. Connecting to accounting software such as MISA is an add-on.</p>
+      </details>
+      <details>
+        <summary>Can I use it on my phone?</summary>
+        <p>Yes.</p>
+      </details>
+      <details>
+        <summary>When will Manufacturing – Contract Manufacturing be available?</summary>
+        <p>It is in development. We will post an update on the <a href="/en/plans/manufacturing/">plan page</a>.</p>
+      </details>
+      <details>
+        <summary>When can I sign up?</summary>
+        <p>We are getting ready. You can share your contact details through the <a href="/en/contact/">Contact page</a>.</p>
+      </details>
+    </div>
+  </div>
+</Base>
+
+<style>
+  details { border-top: 1px solid var(--color-line); }
+  details:last-child { border-bottom: 1px solid var(--color-line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1.15rem 0;
+    list-style: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex: none;
+    margin-right: .35rem;
+    border-right: 2px solid var(--color-accent-deep);
+    border-bottom: 2px solid var(--color-accent-deep);
+    transform: rotate(45deg);
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+  details p { max-width: 48rem; padding-bottom: 1.2rem; color: var(--color-muted); }
+  details a { color: var(--color-accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; }
+</style>

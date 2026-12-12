@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const packages = [
+  { name: 'Basic', status: 'Free for the long term', href: '/en/plans/basic/' },
+  {
+    name: 'Distribution – Import',
+    status: 'Free 3-month trial, then an annual fee per business',
+    href: '/en/plans/distribution-import/',
+  },
+  { name: 'Manufacturing – Contract Manufacturing', status: 'Coming soon', href: '/en/plans/manufacturing/' },
+];
+
+const unlimited = 'Unlimited users';
+const features = [
+  ['Products – shared catalog', '✓', '✓', '✓*'],
+  ['Products – industry-specific records for pharmaceuticals, health supplements and cosmetics', '—', '✓', '—'],
+  ['Products – standard material quantities per batch', '—', '—', '✓*'],
+  ['Inventory – stock in, stock out and balance by product code', '✓', '✓', '✓*'],
+  ['Inventory – stock by lot, expiry dates, lots nearing expiry and lot tracing', '—', '✓', '✓*'],
+  ['Purchasing – suppliers, quantities ordered and received', '✓', '✓', '✓*'],
+  ['Imports – multiple shipments and costs allocated to each lot', '—', '✓', '—'],
+  ['Orders – quantities delivered and still due', '✓', '✓', '✓*'],
+  ['Distribution – pricing by customer or channel, delivery locations and returns', '—', '✓', '—'],
+  ['Contract manufacturing – production orders, due dates, quantities made and delivered', '—', '—', '✓*'],
+  ['Receivables – amounts due, payments received and outstanding balances', '✓', '✓', '✓*'],
+  ['Receivables – days overdue and links to orders', '—', '✓', '—'],
+  ['Staff – employees, departments and who is responsible', '✓', '✓', '✓*'],
+  ['Reports – revenue, stock and outstanding balances by period', '✓', '✓', '✓*'],
+  ['Reports – gross profit by product group or channel, lots nearing expiry and overdue balances', '—', '✓', '—'],
+  ['Reports – standard and actual usage, cost per batch', '—', '—', '✓*'],
+  ['User accounts and access rights', unlimited, unlimited, unlimited],
+  ['Export data to Excel at any time', '✓', '✓', '✓*'],
+  ['Use on a phone', '✓', '✓', '✓*'],
+];
+const symbolLabels: Record<string, string> = { '✓': 'Yes', '—': 'No', '✓*': 'Planned' };
+---
+
+<Base
+  title="Compare 3 plans | Relay05"
+  description="Compare Basic, Distribution – Import and Manufacturing – Contract Manufacturing. Unlimited users on all 3 plans."
+  lang="en"
+  viPath="/so-sanh-goi/"
+  enPath="/en/compare-plans/"
+>
+  <section class="bg-ink text-paper" aria-labelledby="comparison-title">
+    <div class="wrap pt-6 pb-12 md:pb-16">
+      <nav aria-label="Breadcrumb" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/en/" class="hover:underline">Home</a><span aria-hidden="true">/</span><span aria-current="page">Plans</span>
+      </nav>
+      <h1 id="comparison-title" class="text-[clamp(2.45rem,4.5vw,4.25rem)] leading-tight font-extrabold tracking-tight">Compare 3 plans</h1>
+      <table class="summary" role="table" aria-labelledby="comparison-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            {packages.map(plan => <th role="columnheader" scope="col">{plan.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            {packages.map(plan => (
+              <td role="cell">
+                <span class="mobile-name" aria-hidden="true">{plan.name}</span>
+                <p class="text-mist">{plan.status}</p>
+                <a href={plan.href} class="inline-block font-semibold text-accent underline underline-offset-4"
+                  aria-label={`View plan details ${plan.name}`}>View plan details</a>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p class="mt-5">Unlimited users on all 3 plans.</p>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-label="Compare features">
+    <div class="wrap py-12 md:py-16">
+      <p id="legend" class="mb-4 text-sm text-muted">✓* = planned for Manufacturing – Contract Manufacturing (Coming soon)</p>
+      <table class="comparison" role="table" aria-label="Compare features across all 3 plans" aria-describedby="legend">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">What you can do</th>
+            {packages.map(plan => <th role="columnheader" scope="col">{plan.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {features.map(([feature, ...values]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{feature}</th>
+              {values.map((value, index) => (
+                <td role="cell" aria-label={symbolLabels[value]}>
+                  <span class="mobile-name" aria-hidden="true">{packages[index].name}</span>
+                  <span class:list={{ included: value.startsWith('✓') }}>{value}</span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-5 max-w-3xl text-sm text-muted">None of the three plans include accounting, tax or e-invoicing. Connecting to accounting software such as MISA is an add-on.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  .mobile-name { display: none; }
+  .summary { margin-top: 2rem; text-align: left; background: var(--color-ink-2); }
+  .summary th, .summary td { padding-inline: clamp(1rem, 2.2vw, 2rem); border-inline: 1px solid var(--color-ink-line); }
+  .summary th, .summary .mobile-name { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+  .summary th { padding-top: 1.5rem; vertical-align: top; }
+  .summary td { padding-block: .5rem 1.5rem; vertical-align: top; }
+  .summary a { margin-top: 1rem; }
+  .comparison { background: white; }
+  .comparison th, .comparison td { padding: 1rem; text-align: center; border-bottom: 1px solid var(--color-line); }
+  .comparison thead { background: var(--color-ink); color: var(--color-paper); }
+  .comparison th:first-child { width: 38%; text-align: left; }
+  .comparison tbody th { font-weight: 500; }
+  .comparison td { color: var(--color-muted); }
+  .included { color: var(--color-accent-deep); font-size: 1.15rem; font-weight: 700; }
+  @media (min-width: 48rem) {
+    .summary p { min-height: 3lh; }
+    .comparison thead th { position: sticky; top: 0; background: var(--color-ink); }
+  }
+  @media (max-width: 47.99rem) {
+    table, tbody, .mobile-name { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .summary, .comparison { background: transparent; }
+    .summary tr, .comparison tbody { display: grid; gap: .75rem; }
+    .summary td { padding: 1.25rem; border: 1px solid var(--color-ink-line); border-radius: .75rem; background: var(--color-ink-2); }
+    .summary p { margin-top: .4rem; }
+    .comparison tbody tr { display: grid; gap: .55rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: .75rem; background: white; }
+    .comparison tbody th:first-child { width: auto; padding: 0 0 .7rem; font-weight: 700; }
+    .comparison td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0; border: 0; font-size: .9rem; text-align: right; }
+    .comparison .mobile-name { text-align: left; }
+    .comparison td span:last-child { max-width: 45%; }
+  }
+</style>

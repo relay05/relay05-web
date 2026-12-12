@@ -1,0 +1,33 @@
+---
+import Plan from './_Plan.astro';
+
+const comparisons = [
+  ['One product code covers several expiry dates. Looking only at total stock, the warehouse team misses a lot that expires soon.', 'See exactly which lots are near expiry, where they are stored and how much is left.'],
+  ['Goods arrive in several shipments. Freight charges are on a separate document, so the actual cost of each lot is unclear.', 'Group costs by import order and allocate them to each lot.'],
+  ['Dealers receive goods at several locations. Finding orders with overdue payments takes time.', 'Everyone can check the order, delivery location and outstanding amount together.'],
+];
+const features = [
+  ['Stock by lot', 'Check quantities and expiry dates by lot, list lots nearing expiry and trace where each lot went', 'No'],
+  ['Imports', 'Receive one order in several shipments and allocate the cost of bringing goods to the warehouse to each lot', 'No'],
+  ['Distribution', 'Manage pricing by customer or channel, delivery locations and returns by order', 'No'],
+  ['Receivables', 'Group balances by days overdue and trace them back to the order', 'No'],
+  ['Reports', 'View gross profit by product group or channel, lots nearing expiry and overdue balances', 'No'],
+  ['Shared features', 'Manage the product catalog, stock movements, orders, customer balances and staff. Export to Excel and work on a phone', 'Yes'],
+];
+const industries = [
+  ['Pharmaceuticals', 'Distinguish medicines by active ingredient, strength and dosage form. For a recall, trace where the lot went and record quantities returned and still to be collected.'],
+  ['Health supplements', 'Match each label version and product description to the right product, pack size and lot. Open the product declaration file to check the details.'],
+  ['Cosmetics', 'Distinguish variants by color, scent and volume. Link each variant to its label and cosmetic product notification form.'],
+];
+---
+<Plan
+  viPath="/goi/phan-phoi-nhap-khau/"
+  title="Distribution – Import"
+  status="Free 3-month trial"
+  lead="Track each lot from the warehouse to the dealer and see which lots are close to expiry."
+  note="Free 3-month trial, then an annual fee per business · Unlimited users."
+  audience="Distributors and importers supplying multiple dealers, pharmacies, stores or chains. This plan fits when purchasing, warehouse and account teams need to track the same lot across multiple receipts and deliveries."
+  comparisons={comparisons}
+  features={features}
+  industries={industries}
+/>

@@ -1,0 +1,27 @@
+---
+import Plan from './_Plan.astro';
+
+const comparisons = [
+  ['You only discover you are short of bottles or materials on the day production starts.', 'Calculate what to prepare from the planned output and standard quantities per batch.'],
+  ['Some materials are lost during production. At the end of the batch, the actual cost per finished unit is still unclear.', 'The batch record shows actual usage, accepted output and costs so you can calculate the cost per unit.'],
+  ['A client asks how much of their material is left and how far along their order is.', 'One record per order links materials received from the client, quantities used, finished goods and the agreed delivery date.'],
+];
+const features = [
+  ['Standard quantities', 'Set standard quantities of materials and packaging for each batch'],
+  ['Production orders', 'Create a production order from a client order and record the agreed delivery date'],
+  ['Contract manufacturing', 'Track materials supplied by the client, quantities used and quantities left'],
+  ['Lot tracing', 'Trace finished lots back to the batch and raw material lots'],
+  ['Reports', 'Check losses, costs per batch and delivery progress'],
+  ['Shared features', 'Use all the shared features of Basic'],
+];
+---
+<Plan
+  viPath="/goi/san-xuat-gia-cong/"
+  title="Manufacturing – Contract Manufacturing"
+  status="Coming soon"
+  lead="Relay05 will soon help workshop owners track each batch from the day materials arrive to the day finished goods are delivered."
+  audience="Small and medium-sized workshops that produce in batches or make products to order for clients. Even a workshop with one team can use this plan if it needs to track client-supplied materials and meet agreed delivery dates."
+  comparisons={comparisons}
+  features={features}
+  upcoming
+/>
