@@ -8,14 +8,14 @@ export interface MucMenu {
 export const menu: MucMenu[] = [
   { nhan: 'Trang chủ', duongDan: '/', bat: true },
   {
-    nhan: 'Các gói', duongDan: '/goi/', bat: false,
+    nhan: 'Các gói', duongDan: '/so-sanh-goi/', bat: true,
     con: [
-      { nhan: 'Cơ bản', duongDan: '/goi/co-ban/', bat: false },
+      { nhan: 'Cơ bản', duongDan: '/goi/co-ban/', bat: true },
       { nhan: 'Phân phối – Nhập khẩu', duongDan: '/goi/phan-phoi-nhap-khau/', bat: true },
-      { nhan: 'Sản xuất – Gia công (Sắp ra mắt)', duongDan: '/goi/san-xuat-gia-cong/', bat: false },
+      { nhan: 'Sản xuất – Gia công (Sắp ra mắt)', duongDan: '/goi/san-xuat-gia-cong/', bat: true },
     ],
   },
-  { nhan: 'So sánh gói', duongDan: '/so-sanh-goi/', bat: false },
+  { nhan: 'So sánh gói', duongDan: '/so-sanh-goi/', bat: true },
   { nhan: 'Thư viện video', duongDan: '/thu-vien-video/', bat: false },
   { nhan: 'Dữ liệu và bảo mật', duongDan: '/du-lieu-va-bao-mat/', bat: false },
   { nhan: 'Câu hỏi thường gặp', duongDan: '/cau-hoi-thuong-gap/', bat: false },
