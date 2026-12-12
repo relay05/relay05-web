@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import SignupLink from '../../components/SignupLink.astro';
+
+const comparisons = [
+  {
+    before: 'Hai người gọi cùng một món hàng bằng hai tên, cuối ngày cộng tồn bị lệch.',
+    after: 'Cả đội dùng chung một mã hàng.',
+  },
+  {
+    before: 'Khách hỏi đơn đã giao đủ chưa, người nhận đơn phải gọi lại cho kho.',
+    after: 'Mở đơn là thấy còn thiếu món nào.',
+  },
+  {
+    before: 'Khách trả tiền nhiều lần, chủ phải dò tin nhắn để nhớ số còn thiếu.',
+    after: 'Sổ theo từng khách ghi số phải thu, đã nhận và còn lại.',
+  },
+];
+
+const features = [
+  ['Hàng hóa', 'Dùng chung một danh mục: mã hàng, tên, đơn vị tính, quy cách đóng gói'],
+  ['Kho', 'Ghi nhập, xuất và xem số lượng còn theo mã hàng'],
+  ['Mua hàng', 'Ghi mua từ nhà cung cấp nào, số lượng đặt và số lượng thực nhận'],
+  ['Đơn hàng', 'Lập đơn cho khách, ghi số đã giao và số còn phải giao'],
+  ['Công nợ', 'Đầu mối liên hệ, số phải thu, đã thu và còn nợ của từng khách'],
+  ['Nhân sự', 'Danh sách nhân viên, bộ phận, giao người phụ trách'],
+  ['Báo cáo', 'Doanh thu, tồn hàng và nợ phải thu theo kỳ'],
+  ['Nền chung', 'Tài khoản riêng từng người, phân quyền theo việc, xuất toàn bộ dữ liệu ra Excel, dùng trên điện thoại'],
+];
+---
+
+<Base
+  title="Gói Cơ bản | Relay05"
+  description="Mở Relay05, biết ngay còn bao nhiêu hàng, đơn nào chưa giao, khách nào còn nợ. Miễn phí lâu dài."
+  enPath={null}
+>
+  <section class="bg-ink text-paper" aria-labelledby="package-title">
+    <div class="wrap pt-6 pb-14 md:pb-20">
+      <nav aria-label="Đường dẫn trang" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/so-sanh-goi/">Các gói</a>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow-dark">Miễn phí lâu dài</p>
+          <h1 id="package-title" class="hero-title">Gói Cơ bản</h1>
+          <p class="mt-5 max-w-xl text-lg text-mist md:text-xl">Mở Relay05, biết ngay còn bao nhiêu hàng, đơn nào chưa giao, khách nào còn nợ.</p>
+          <p class="mt-5 max-w-xl text-sm text-mist-2">Không giới hạn người dùng · Dùng trên trình duyệt và điện thoại.</p>
+        </div>
+        <div class="demo-screen">
+          <span class="play-symbol" aria-hidden="true"></span>
+          <p class="font-semibold">Video demo gói – sắp có</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="audience-title">
+    <div class="wrap section-space">
+      <h2 class="h2" id="audience-title">Hợp với ai?</h2>
+      <p class="mt-4 max-w-3xl text-lg text-muted">Hộ kinh doanh, cửa hàng hoặc doanh nghiệp nhỏ có một điểm vận hành chính. Chủ còn trực tiếp theo đơn, kiểm hàng và nhắc khách thanh toán.</p>
+      <p class="mt-3 max-w-3xl text-sm text-muted">Doanh nghiệp dược hoặc thực phẩm bảo vệ sức khỏe cần quản lý lô và hạn dùng nên bắt đầu từ <a class="font-semibold text-accent-deep underline underline-offset-4" href="/goi/phan-phoi-nhap-khau/">gói Phân phối – Nhập khẩu</a>.</p>
+      <div class="card-grid">
+        {comparisons.map(({ before, after }) => (
+          <dl class="comparison-card">
+            <div><dt class="text-muted">Trước</dt><dd>{before}</dd></div>
+            <div class="result"><dt class="text-accent-deep">Với Relay05</dt><dd>{after}</dd></div>
+          </dl>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-labelledby="features-title">
+    <div class="wrap section-space">
+      <h2 class="h2" id="features-title">Chức năng của gói</h2>
+      <table class="features-table" role="table" aria-labelledby="features-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Nhóm</th>
+            <th role="columnheader" scope="col">Làm được việc gì</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {features.map(([group, detail]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{group}</th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Làm được việc gì</span>{detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-5 max-w-3xl text-sm text-muted">Kế toán, thuế, hóa đơn điện tử không nằm trong gói; kết nối phần mềm kế toán là phần mở rộng.</p>
+    </div>
+  </section>
+
+  <section class="bg-ink text-paper" aria-labelledby="trial-title">
+    <div class="wrap section-space flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="h2" id="trial-title">Muốn dùng thử gói này?</h2>
+        <p class="mt-3 text-mist">Danh sách chờ sẽ mở khi hệ thống sẵn sàng.</p>
+      </div>
+      <SignupLink class="btn-accent" closedClass="header-signup-status">Đăng ký dùng thử</SignupLink>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section-space { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  nav a:hover { text-decoration: underline; }
+  .hero-grid, .card-grid { display: grid; gap: 1.25rem; }
+  .hero-grid { align-items: center; gap: 2rem; }
+  .hero-title { margin-top: .9rem; max-width: 17ch; font-size: clamp(2.45rem, 4.5vw, 4.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+  .demo-screen { display: grid; place-content: center; justify-items: center; gap: .85rem; aspect-ratio: 16 / 9; border: 1px solid var(--color-ink-line); border-radius: 1rem; background: var(--color-ink-2); }
+  .play-symbol { display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border: 1px solid var(--color-mist-2); border-radius: 50%; }
+  .play-symbol::after { content: ""; margin-left: .18rem; border-block: .38rem solid transparent; border-left: .6rem solid var(--color-mist); }
+  .card-grid { margin-top: 2rem; }
+  .comparison-card { display: grid; grid-template-rows: 1fr auto; border: 1px solid var(--color-line); border-radius: .75rem; overflow: hidden; }
+  .comparison-card > div { padding: clamp(1.25rem, 2vw, 1.75rem); }
+  .comparison-card dt { font-size: .875rem; font-weight: 700; }
+  .comparison-card dd { margin-top: .4rem; }
+  .result { background: var(--color-paper); }
+  .features-table { margin-top: 2rem; width: 100%; text-align: left; background: white; }
+  .features-table th, .features-table td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .features-table thead { background: var(--color-ink); color: var(--color-paper); }
+  .features-table tbody th { color: var(--color-accent-deep); }
+  .cell-label { display: none; }
+  @media (min-width: 48rem) {
+    .hero-grid { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+    .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .features-table th:first-child { width: 20%; }
+  }
+  @media (max-width: 47.99rem) {
+    .features-table { display: block; background: transparent; }
+    .features-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .features-table tbody { display: grid; gap: .75rem; }
+    .features-table tbody tr { display: grid; gap: .7rem; padding: 1rem 1.25rem; border: 1px solid var(--color-line); border-radius: .75rem; background: white; }
+    .features-table tbody :is(th, td) { border: 0; padding: 0; }
+    .features-table tbody th { font-size: 1.15rem; }
+    .cell-label { display: block; color: var(--color-muted); font-size: .85rem; font-weight: 600; }
+  }
+</style>

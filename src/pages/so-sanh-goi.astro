@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+
+const packages = [
+  { name: 'Cơ bản', status: 'Miễn phí lâu dài', href: '/goi/co-ban/' },
+  {
+    name: 'Phân phối – Nhập khẩu',
+    status: 'Dùng thử 3 tháng, sau đó phí thường niên theo doanh nghiệp',
+    href: '/goi/phan-phoi-nhap-khau/',
+  },
+  { name: 'Sản xuất – Gia công', status: 'Sắp ra mắt', href: '/goi/san-xuat-gia-cong/' },
+];
+
+const unlimited = 'Không giới hạn người dùng';
+const features = [
+  ['Hàng hóa – danh mục chung', '✓', '✓', '✓*'],
+  ['Hàng hóa – hồ sơ riêng theo ngành (dược, TPBVSK, mỹ phẩm)', '—', '✓', '—'],
+  ['Hàng hóa – định mức nguyên liệu theo mẻ', '—', '—', '✓*'],
+  ['Kho – nhập, xuất, tồn theo mã hàng', '✓', '✓', '✓*'],
+  ['Kho – tồn từng lô, hạn dùng, cận hạn, truy lô', '—', '✓', '✓*'],
+  ['Mua hàng – nhà cung cấp, số đặt, số nhận', '✓', '✓', '✓*'],
+  ['Nhập khẩu – nhận nhiều đợt, chia chi phí vào giá vốn lô', '—', '✓', '—'],
+  ['Đơn hàng – đã giao, còn phải giao', '✓', '✓', '✓*'],
+  ['Phân phối – giá theo khách/kênh, điểm nhận, hàng trả về', '—', '✓', '—'],
+  ['Gia công – lệnh sản xuất, ngày hẹn, số đã làm, đã giao', '—', '—', '✓*'],
+  ['Công nợ – phải thu, đã thu, còn nợ', '✓', '✓', '✓*'],
+  ['Công nợ – xếp theo số ngày trễ, tra về đơn', '—', '✓', '—'],
+  ['Nhân sự – nhân viên, bộ phận, người phụ trách', '✓', '✓', '✓*'],
+  ['Báo cáo – doanh thu, tồn, nợ theo kỳ', '✓', '✓', '✓*'],
+  ['Báo cáo – lãi gộp theo nhóm/kênh, lô cận hạn, nợ quá hạn', '—', '✓', '—'],
+  ['Báo cáo – định mức so thực dùng, giá thành mẻ', '—', '—', '✓*'],
+  ['Tài khoản và phân quyền', unlimited, unlimited, unlimited],
+  ['Xuất dữ liệu ra Excel bất kỳ lúc nào', '✓', '✓', '✓*'],
+  ['Dùng trên điện thoại', '✓', '✓', '✓*'],
+];
+const symbolLabels: Record<string, string> = { '✓': 'Có', '—': 'Không', '✓*': 'Dự kiến' };
+---
+
+<Base
+  title="So sánh 3 gói | Relay05"
+  description="So sánh 3 gói Cơ bản, Phân phối – Nhập khẩu và Sản xuất – Gia công. Cả 3 gói không giới hạn người dùng."
+  enPath={null}
+>
+  <section class="bg-ink text-paper" aria-labelledby="comparison-title">
+    <div class="wrap pt-6 pb-12 md:pb-16">
+      <nav aria-label="Đường dẫn trang" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/" class="hover:underline">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Các gói</span>
+      </nav>
+      <h1 id="comparison-title" class="text-[clamp(2.45rem,4.5vw,4.25rem)] leading-tight font-extrabold tracking-tight">So sánh 3 gói</h1>
+      <table class="summary" role="table" aria-labelledby="comparison-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            {packages.map(plan => <th role="columnheader" scope="col">{plan.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            {packages.map(plan => (
+              <td role="cell">
+                <span class="mobile-name" aria-hidden="true">{plan.name}</span>
+                <p class="text-mist">{plan.status}</p>
+                <a href={plan.href} class="inline-block font-semibold text-accent underline underline-offset-4"
+                  aria-label={`Xem chi tiết gói ${plan.name}`}>Xem chi tiết gói</a>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+      <p class="mt-5">Cả 3 gói không giới hạn người dùng.</p>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-label="So sánh chức năng">
+    <div class="wrap py-12 md:py-16">
+      <p id="legend" class="mb-4 text-sm text-muted">✓* = dự kiến của gói Sắp ra mắt</p>
+      <table class="comparison" role="table" aria-label="So sánh chức năng của 3 gói" aria-describedby="legend">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Người dùng làm được việc gì</th>
+            {packages.map(plan => <th role="columnheader" scope="col">{plan.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {features.map(([feature, ...values]) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{feature}</th>
+              {values.map((value, index) => (
+                <td role="cell" aria-label={symbolLabels[value]}>
+                  <span class="mobile-name" aria-hidden="true">{packages[index].name}</span>
+                  <span class:list={{ included: value.startsWith('✓') }}>{value}</span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="mt-5 max-w-3xl text-sm text-muted">Kế toán, thuế, hóa đơn điện tử không nằm trong ba gói; kết nối phần mềm kế toán (ví dụ MISA) là phần mở rộng.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  table { width: 100%; table-layout: fixed; }
+  .mobile-name { display: none; }
+  .summary { margin-top: 2rem; text-align: left; background: var(--color-ink-2); }
+  .summary th, .summary td { padding-inline: clamp(1rem, 2.2vw, 2rem); border-inline: 1px solid var(--color-ink-line); }
+  .summary th, .summary .mobile-name { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+  .summary th { padding-top: 1.5rem; vertical-align: top; }
+  .summary td { padding-block: .5rem 1.5rem; vertical-align: top; }
+  .summary a { margin-top: 1rem; }
+  .comparison { background: white; }
+  .comparison th, .comparison td { padding: 1rem; text-align: center; border-bottom: 1px solid var(--color-line); }
+  .comparison thead { background: var(--color-ink); color: var(--color-paper); }
+  .comparison th:first-child { width: 43%; text-align: left; }
+  .comparison tbody th { font-weight: 500; }
+  .comparison td { color: var(--color-muted); }
+  .included { color: var(--color-accent-deep); font-size: 1.15rem; font-weight: 700; }
+  @media (min-width: 48rem) {
+    .summary p { min-height: 3lh; }
+    .comparison thead th { position: sticky; top: 0; background: var(--color-ink); }
+  }
+  @media (max-width: 47.99rem) {
+    table, tbody, .mobile-name { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .summary, .comparison { background: transparent; }
+    .summary tr, .comparison tbody { display: grid; gap: .75rem; }
+    .summary td { padding: 1.25rem; border: 1px solid var(--color-ink-line); border-radius: .75rem; background: var(--color-ink-2); }
+    .summary p { margin-top: .4rem; }
+    .comparison tbody tr { display: grid; gap: .55rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: .75rem; background: white; }
+    .comparison tbody th:first-child { width: auto; padding: 0 0 .7rem; font-weight: 700; }
+    .comparison td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0; border: 0; font-size: .9rem; text-align: right; }
+    .comparison .mobile-name { text-align: left; }
+    .comparison td span:last-child { max-width: 45%; }
+  }
+</style>
