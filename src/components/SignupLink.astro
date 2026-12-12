@@ -2,14 +2,15 @@
 import { MO_DANG_KY } from '../config/site';
 
 interface Props {
+  lang?: 'vi' | 'en';
   class?: string;
   closedClass?: string;
 }
-const { class: classes, closedClass = classes } = Astro.props;
+const { class: classes, closedClass = classes, lang = 'vi' } = Astro.props;
 ---
 {MO_DANG_KY
-  ? <a href="/lien-he/" class={classes}><slot /></a>
-  : <span aria-disabled="true" class:list={[closedClass, 'signup-closed']}>Sắp mở</span>}
+  ? <a href={lang === 'en' ? '/en/contact/' : '/lien-he/'} class={classes}><slot /></a>
+  : <span aria-disabled="true" class:list={[closedClass, 'signup-closed']}>{lang === 'en' ? 'Opening soon' : 'Sắp mở'}</span>}
 <style>
   .header-signup-status.signup-closed {
     display: inline-flex;

@@ -11,6 +11,6 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !['/cam-on/', '/en/'].includes(new URL(page).pathname) })],
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/cam-on/' })],
   vite: { plugins: [tailwindcss()] },
 });

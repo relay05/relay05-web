@@ -22,3 +22,22 @@ export const menu: MucMenu[] = [
   { nhan: 'Nhà sáng lập', duongDan: '/nha-sang-lap/', bat: true },
   { nhan: 'Liên hệ', duongDan: '/lien-he/', bat: true },
 ];
+
+export const menuEn: MucMenu[] = [
+  { nhan: 'Home', duongDan: '/en/', bat: true },
+  {
+    nhan: 'Plans', duongDan: '/en/compare-plans/', bat: true,
+    con: [
+      { nhan: 'Basic', duongDan: '/en/plans/basic/', bat: true },
+      { nhan: 'Distribution – Import', duongDan: '/en/plans/distribution-import/', bat: true },
+      { nhan: 'Manufacturing – Contract Manufacturing (Coming soon)', duongDan: '/en/plans/manufacturing/', bat: true },
+    ],
+  },
+  { nhan: 'Compare plans', duongDan: '/en/compare-plans/', bat: true },
+  { nhan: 'Video library', duongDan: '/en/videos/', bat: false },
+  { nhan: 'Data and security', duongDan: '/en/data-security/', bat: false },
+  { nhan: 'Privacy policy', duongDan: '/en/privacy-policy/', bat: false },
+  { nhan: 'FAQ', duongDan: '/en/faq/', bat: true },
+  { nhan: 'Founder', duongDan: '/en/founder/', bat: false },
+  { nhan: 'Contact', duongDan: '/en/contact/', bat: true },
+];

@@ -5,15 +5,16 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { MO_DANG_KY } from '../config/site';
 
 interface Props {
+  lang?: 'vi' | 'en';
   title: string;
   description: string;
   noindex?: boolean;
   enPath: string | null;
   viPath?: string;
 }
-const { title, description, noindex = false, enPath, viPath = Astro.url.pathname } = Astro.props;
+const { title, description, noindex = false, enPath, viPath = Astro.url.pathname, lang = 'vi' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const lang = enPath && Astro.currentLocale === 'en' ? 'en' : 'vi';
+const isEnglish = lang === 'en';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -40,8 +41,8 @@ const lang = enPath && Astro.currentLocale === 'en' ? 'en' : 'vi';
     <meta name="theme-color" content="#0B1622" />
   </head>
   <body>
-    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent-deep text-white px-4 py-2 rounded">Bỏ qua menu</a>
-    <SiteHeader viPath={viPath} enPath={enPath} />
+    <a href="#noi-dung" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-accent-deep text-white px-4 py-2 rounded">{isEnglish ? 'Skip to content' : 'Bỏ qua menu'}</a>
+    <SiteHeader lang={lang} viPath={viPath} enPath={enPath} />
 
     <main id="noi-dung">
       <slot />
@@ -51,20 +52,24 @@ const lang = enPath && Astro.currentLocale === 'en' ? 'en' : 'vi';
       <div class="wrap grid gap-8 py-12 md:grid-cols-3 text-[15px] text-muted">
         <div>
           <p><img src="/logo-nen-sang.svg" alt="Relay05" width="138" height="26" class="h-7 w-auto" /></p>
-          <p class="mt-2">Giải pháp quản trị doanh nghiệp theo chuẩn ngành, cho doanh nghiệp vừa và nhỏ tại Việt Nam: sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng.</p>
+          <p class="mt-2">{isEnglish
+            ? 'Industry-standard management solutions for small and medium-sized manufacturers, importers, distributors and retailers in Vietnam.'
+            : 'Giải pháp quản trị doanh nghiệp theo chuẩn ngành, cho doanh nghiệp vừa và nhỏ tại Việt Nam: sản xuất, nhập khẩu, phân phối, kinh doanh tại cửa hàng.'}</p>
         </div>
         <div>
-          <p class="font-semibold text-ink">Liên hệ</p>
-          <p class="mt-2">Nhà sáng lập: Sam Võ</p>
+          <p class="font-semibold text-ink">{isEnglish ? 'Contact' : 'Liên hệ'}</p>
+          <p class="mt-2">{isEnglish ? 'Founder' : 'Nhà sáng lập'}: Sam Võ</p>
           <p>Email: <a href="mailto:contact@relay05.vn">contact@relay05.vn</a></p>
-          {MO_DANG_KY && <p><a href="/lien-he/">Gửi yêu cầu qua form liên hệ</a></p>}
-          <p>Thành phố Hồ Chí Minh</p>
+          {MO_DANG_KY && <p><a href={isEnglish ? '/en/contact/' : '/lien-he/'}>{isEnglish ? 'Send a request using the contact form' : 'Gửi yêu cầu qua form liên hệ'}</a></p>}
+          <p>{isEnglish ? 'Ho Chi Minh City' : 'Thành phố Hồ Chí Minh'}</p>
         </div>
         <div>
-          <p class="font-semibold text-ink">Thông tin</p>
-          <p class="mt-2"><a href="/nha-sang-lap/">Nhà sáng lập</a></p>
-          <p><a href="/chinh-sach-bao-mat/">Chính sách bảo mật thông tin</a></p>
-          <p><SignupLink>Đăng ký dùng thử</SignupLink></p>
+          <p class="font-semibold text-ink">{isEnglish ? 'Information' : 'Thông tin'}</p>
+          <p class="mt-2">{isEnglish
+            ? <span aria-disabled="true">Founder · Coming soon</span>
+            : <a href="/nha-sang-lap/">Nhà sáng lập</a>}</p>
+          <p><a href="/chinh-sach-bao-mat/">{isEnglish ? 'Privacy policy (Vietnamese)' : 'Chính sách bảo mật thông tin'}</a></p>
+          <p><SignupLink lang={lang}>{isEnglish ? 'Sign up for a trial' : 'Đăng ký dùng thử'}</SignupLink></p>
         </div>
       </div>
       <div class="wrap pb-10 text-[14px] leading-[21px] font-normal text-muted">© {new Date().getFullYear()} Relay05. Better Data. Better Business.</div>

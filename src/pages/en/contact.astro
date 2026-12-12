@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MO_DANG_KY } from '../../config/site';
+import SignupForm from '../../components/SignupForm.astro';
+---
+<Base
+  lang="en"
+  viPath="/lien-he/"
+  enPath="/en/contact/"
+  title={MO_DANG_KY ? 'Sign up for a Relay05 trial' : 'Contact Relay05'}
+  description="Contact the founder of Relay05 directly and learn about the trial."
+>
+  <section class="wrap grid gap-12 py-16 md:py-24 lg:grid-cols-2">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="h2 mt-4">{MO_DANG_KY ? 'Sign up for a Relay05 trial' : 'Talk to Relay05'}</h1>
+      <p class="mt-5 text-lg text-muted">{MO_DANG_KY
+        ? 'Leave your details and the founder of Relay05 will contact you within 2 business days to discuss your business.'
+        : 'You can email the founder directly.'}</p>
+      <div class="mt-10 card">
+        <p class="font-semibold">Direct contact</p>
+        <p class="mt-2 text-muted">Sam Võ – Founder</p>
+        <p class="text-muted">Email: <a href="mailto:contact@relay05.vn" class="text-ink">contact@relay05.vn</a></p>
+        {MO_DANG_KY && <p class="text-muted">All requests sent by form or email go directly to the founder.</p>}
+      </div>
+    </div>
+    <SignupForm lang="en" />
+  </section>
+</Base>

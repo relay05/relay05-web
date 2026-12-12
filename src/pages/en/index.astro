@@ -1,9 +1,239 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import PackageTabs from '../../components/PackageTabs.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import SignupLink from '../../components/SignupLink.astro';
+import samVo from '../../assets/sam-vo.jpg';
+import { VIDEO_DEMO_ID } from '../../config/site';
+
+const questions = [
+  ['How much stock is left, and which lots expire soon?', 'Check stock by product code. With Distribution – Import, you can also see which lots are nearing expiry.'],
+  ['Which orders have yet to be delivered in full?', 'Compare what the customer ordered with what you delivered to see exactly what is still due.'],
+  ['Which customers still owe you money, and how late are their payments?', 'Check each customer’s outstanding balance and trace it back to overdue orders.'],
+];
+const comparison = [
+  ['Upfront costs', 'Invest in servers and software before you start.', 'Start with Basic, free for the long term.'],
+  ['Time to get started', 'Wait for hardware, installation and setup from scratch.', 'Set up with Relay05 using a template for your industry.'],
+  ['Server management', 'Your business runs its own servers.', 'Relay05 takes care of the servers.'],
+  ['Updates', 'Install the new version on each computer.', 'Open your browser to use the latest version.'],
+];
+const levels = [
+  ['Reports for business owners', 'Revenue, stock and amounts due by period.'],
+  ['Controls', 'Check the figures and spot what needs attention.'],
+  ['Industry-standard processes', 'Agree on how to receive goods, deliver orders and collect payments.'],
+  ['Source data', 'Product codes, lots, orders and payment receipts.'],
+];
+const steps = [
+  ['Watch the demo and share your details', 'See how the system works. Once the waiting list opens, you can tell us what you need.'],
+  ['Talk to our team', 'Relay05 gets in touch to learn how you work today and what to address first.'],
+  ['Start with an industry template', 'Together we choose what fits, agree on the data and decide who is responsible.'],
+  ['Use it and improve it', 'Your team tries it in daily work and we make adjustments together.'],
+];
+const commitments = [
+  ['Encryption', 'We use encryption to protect your data.'],
+  ['Daily backups', 'We make a backup every day so we can restore your data.'],
+  ['Access by role', 'Each person can see and carry out the work assigned to them.'],
+  ['Activity log', 'Check who took each action and when.'],
+  ['Download at any time', 'Your business can export all its data to Excel.'],
+];
+const faqs = [
+  ['Is Basic free for the long term?', 'Yes. Basic is free for the long term. The 3-month trial applies to Distribution – Import.'],
+  ['Do I need to install software?', 'Just open a browser on your computer or phone.'],
+  ['Is there a limit on users?', 'Unlimited users on all three plans. Paid plans charge per business.'],
+  ['Can Relay05 replace accounting software?', 'No. None of the three plans include accounting, tax or e-invoicing. Connecting to accounting software is an add-on.'],
+];
 ---
-<Base title="Bản tiếng Anh sắp có – Relay05" description="Bản tiếng Anh của Relay05 đang được chuẩn bị." enPath={null} viPath="/" noindex>
-  <section class="wrap py-24 md:py-32 text-center">
-    <h1 class="h2">Bản tiếng Anh sắp có</h1>
-    <a href="/" class="btn-accent mt-8">Xem trang tiếng Việt</a>
+<Base lang="en" viPath="/" enPath="/en/"
+  title="Relay05 – A management system that meets your industry’s standards"
+  description="Relay05 works with business owners in pharmaceuticals, health supplements and distribution to build management systems that meet industry standards. Explore our approach and three plans."
+>
+  <section class="hero bg-ink text-paper" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow-dark">Pharmaceuticals · Health supplements · Distribution</p>
+        <h1 id="hero-title">We work with you to build a management system that meets your industry’s standards.</h1>
+        <p class="hero-lead">Basic is free for the long term. Try the advanced plan free for 3 months. Use Relay05 in your browser or on your phone without installing anything.</p>
+        <div class="actions">
+          <a href="#demo" class="btn-accent">Watch the 90-second demo</a>
+          <a href="#plans" class="btn-ghost">View plans</a>
+        </div>
+      </div>
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="demo" class="bg-white" aria-label="Demo video">
+    <div class="wrap block-space">
+      <div class="demo-screen">
+        <div class="demo-center">
+          <span class="demo-symbol" aria-hidden="true"></span>
+          {VIDEO_DEMO_ID
+            ? <a class="btn-accent" href={`https://www.youtube.com/watch?v=${encodeURIComponent(VIDEO_DEMO_ID)}`}>Watch the demo</a>
+            : <h2 class="text-xl font-semibold sm:text-2xl">Demo video – Coming soon</h2>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-labelledby="questions-title">
+    <div class="wrap block-space">
+      <h2 class="h2" id="questions-title">Three questions business owners ask</h2>
+      <div class="question-grid">
+        {questions.map(([q, answer]) => <article class="question-card"><h3>{q}</h3><p>{answer}</p></article>)}
+      </div>
+      <table class="comparison">
+        <caption class="sr-only">Getting started before and with Relay05</caption>
+        <thead><tr><td></td><th scope="col">Before</th><th scope="col">With Relay05</th></tr></thead>
+        <tbody>{comparison.map(([topic, old, now]) => (
+          <tr><th scope="row">{topic}</th><td><span class="cell-label" aria-hidden="true">Before</span>{old}</td><td><span class="cell-label" aria-hidden="true">With Relay05</span>{now}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="levels-title">
+    <div class="wrap block-space split">
+      <div>
+        <h2 id="levels-title" class="h2">The Relay05 management framework</h2>
+        <p class="intro">Each level helps you trace the figures in a report back to the work and source data behind them.</p>
+      </div>
+      <ol reversed class="stairs">
+        {levels.map(([title, detail], i) => (
+          <li><b aria-label={`Level ${4 - i}`}>{4 - i}</b><div><h3>{title}</h3><p>{detail}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="plans" class="bg-paper" aria-labelledby="packages-title">
+    <div class="wrap block-space">
+      <h2 id="packages-title" class="h2 mb-8">Relay05 plans</h2>
+      <PackageTabs lang="en" />
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="steps-title">
+    <div class="wrap block-space">
+      <h2 id="steps-title" class="h2">How we work together in 4 steps</h2>
+      <ol class="steps">
+        {steps.map(([title, detail], i) => (
+          <li>
+            <span class="step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{title}</h3><p>{detail}</p>
+            {i === 0 && <SignupLink lang="en" class="btn-accent" closedClass="header-signup-status">Share your details</SignupLink>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-ink text-paper" aria-labelledby="safety-title">
+    <div class="wrap block-space split">
+      <div><p class="eyebrow-dark">Our commitments</p><h2 id="safety-title" class="h2 mt-4">Keeping your data safe</h2></div>
+      <ul class="commitments">
+        {commitments.map(([name, detail]) => <li><h3>{name}</h3><p>{detail}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white" aria-labelledby="founder-title">
+    <div class="wrap block-space founder">
+      <Image src={samVo} width={432} alt="Portrait of Sam Võ" class="portrait" />
+      <div>
+        <p class="eyebrow">Founder</p><h2 class="h2 mt-3" id="founder-title">Sam Võ</h2>
+        <p class="intro">Sam has led operations, commercial teams and supply chains for over 20 years in Vietnam and the United States. His experience spans healthcare, retail chains, distribution and facilities management.</p>
+        <span class="mt-5 inline-block text-muted" aria-disabled="true">Read more · Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper" aria-labelledby="faq-title">
+    <div class="wrap block-space split">
+      <h2 id="faq-title" class="h2">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="signup" class="bg-ink text-paper" aria-labelledby="try-title">
+    <div class="wrap block-space split signup">
+      <div><h2 class="h2" id="try-title">Ready to try it?</h2><a class="btn-accent mt-6" href="#demo">Watch the plan demo</a></div>
+      <div class="form-frame"><SignupForm lang="en" /></div>
+    </div>
   </section>
 </Base>
+
+<style>
+  .block-space { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .split { display: grid; align-items: start; gap: 2rem; }
+  .hero-inner { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3rem, 7vw, 6.5rem); }
+  .hero h1 { max-width: 23ch; margin-top: 1.15rem; font-size: clamp(2.25rem, 4vw, 3.75rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; text-wrap: balance; }
+  .hero-lead { max-width: 59ch; margin-top: 1.5rem; color: var(--color-mist); font-size: clamp(1rem, 1.5vw, 1.2rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .brand-mark { display: none; }
+  .demo-screen { display: grid; place-items: center; width: min(100%, 54rem); margin-inline: auto; aspect-ratio: 16 / 9; border: 1px solid var(--color-ink-line); border-radius: 1rem; background: var(--color-ink-2); color: var(--color-paper); }
+  .demo-center { display: grid; justify-items: center; gap: 1rem; padding: 1rem; }
+  .demo-symbol { display: grid; place-items: center; width: 3.5rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-mist-2); }
+  .demo-symbol::after { content: ""; margin-left: .25rem; border-block: .45rem solid transparent; border-left: .72rem solid var(--color-mist); }
+  .question-grid, .steps { display: grid; gap: 1rem; margin-top: 2rem; }
+  .question-card { padding: clamp(1.25rem, 2.4vw, 2rem); border-top: 3px solid var(--color-accent-deep); background: white; }
+  .question-card h3, .steps h3, .stairs h3, .commitments h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+  .question-card p, .steps p, .intro { margin-top: .75rem; color: var(--color-muted); }
+  .intro { max-width: 62ch; font-size: 1.1rem; }
+  .comparison { width: 100%; margin-top: 2rem; table-layout: fixed; text-align: left; }
+  .comparison td, .comparison th { padding: .85rem .65rem; vertical-align: top; border-bottom: 1px solid var(--color-line); overflow-wrap: break-word; }
+  .comparison th { font-weight: 600; }
+  .comparison thead td { width: 24%; }
+  .comparison thead th:last-child { color: var(--color-accent-deep); }
+  .cell-label { display: none; }
+  .stairs { display: grid; gap: .45rem; }
+  .stairs li { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.15rem; background: var(--color-paper); border-radius: .5rem; }
+  .stairs li:nth-child(1) { margin-left: 12%; background: var(--color-ink); color: white; }
+  .stairs li:nth-child(2) { margin-left: 8%; background: var(--color-accent-deep); color: white; }
+  .stairs li:nth-child(3) { margin-left: 4%; background: var(--color-mist); }
+  .stairs b, .step-number { font-family: var(--font-mono); font-size: 1.4rem; }
+  .stairs p { font-size: .9rem; }
+  .steps li { display: grid; gap: .6rem; align-content: start; padding: 1.25rem; border-top: 2px solid var(--color-line); }
+  .steps li:first-child { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); border-radius: .6rem; }
+  .steps li:first-child p { color: var(--color-mist); }
+  .steps li:first-child .step-number { color: var(--color-accent); }
+  .steps p { margin: 0; }
+  .step-number { color: var(--color-accent-deep); }
+  .commitments li { padding: 1rem 0; border-top: 1px solid var(--color-ink-line); }
+  .commitments p { margin-top: .25rem; color: var(--color-mist); }
+  .founder { display: grid; gap: 1.5rem; align-items: center; }
+  .portrait { width: clamp(7.5rem, 17vw, 14rem); aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; }
+  .faq details { border-top: 1px solid var(--color-line); }
+  .faq details:last-child { border-bottom: 1px solid var(--color-line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1.15rem 0; list-style: none; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; width: .5rem; height: .5rem; flex: none; margin-right: .35rem; border-right: 2px solid var(--color-accent-deep); border-bottom: 2px solid var(--color-accent-deep); transform: rotate(45deg); }
+  .faq details[open] summary::after { transform: rotate(225deg); }
+  .faq details p { padding-bottom: 1.2rem; color: var(--color-muted); }
+  .form-frame { min-width: 0; border: 1px solid var(--color-ink-line); border-radius: 1.5rem; }
+  @media (min-width: 48rem) {
+    .hero-inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .brand-mark { display: grid; width: 83%; max-width: 19rem; justify-self: center; }
+    .brand-mark i { display: block; width: 52%; aspect-ratio: 2; border-radius: 999px; }
+    .brand-mark i:first-child { margin-left: 48%; background: var(--color-accent); }
+    .brand-mark i:nth-child(2) { margin-left: 24%; background: var(--color-mist-2); }
+    .brand-mark i:last-child { background: white; }
+    .brand-mark i + i { margin-top: 2%; }
+    .question-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .founder { grid-template-columns: auto minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+    .split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5rem); }
+    .comparison td, .comparison th { padding: 1rem 1.25rem; }
+  }
+  @media (max-width: 47.99rem) {
+    .comparison thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .comparison tbody, .comparison tr, .comparison td, .comparison th { display: block; }
+    .comparison tbody tr { padding: 1rem 0; border-top: 1px solid var(--color-line); }
+    .comparison td, .comparison th { border: 0; padding: .3rem 0; }
+    .comparison tbody th { font-size: 1.125rem; font-weight: 700; }
+    .cell-label { display: block; font-size: .85rem; font-weight: 600; color: var(--color-muted); }
+    .comparison td:last-child .cell-label { color: var(--color-accent-deep); }
+  }
+</style>
