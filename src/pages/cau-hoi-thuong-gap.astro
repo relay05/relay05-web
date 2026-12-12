@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Câu hỏi thường gặp | Relay05"
+  description="Gói Cơ bản có miễn phí thật không? Hết 3 tháng dùng thử thì sao? Có giới hạn số người dùng không?"
+  enPath={null}
+>
+  <div class="bg-ink text-paper">
+    <div class="wrap pt-6 pb-14 md:pb-20">
+      <nav aria-label="Đường dẫn trang" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/" class="hover:underline">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Câu hỏi thường gặp</span>
+      </nav>
+      <h1 class="text-[clamp(2.45rem,4.5vw,4.25rem)] leading-tight font-extrabold tracking-tight text-balance">Câu hỏi thường gặp</h1>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="wrap py-12 md:py-20">
+      <details>
+        <summary>Gói Cơ bản có miễn phí thật không?</summary>
+        <p>Có, miễn phí lâu dài.</p>
+      </details>
+      <details>
+        <summary>Hết 3 tháng dùng thử thì sao?</summary>
+        <p>Doanh nghiệp chọn tiếp tục với phí thường niên hoặc dừng phần nâng cao. Gói Cơ bản vẫn dùng được, dữ liệu giữ nguyên.</p>
+      </details>
+      <details>
+        <summary>Phí thường niên bao nhiêu?</summary>
+        <p>Chưa công bố. Relay05 báo trước khi hết thời gian dùng thử.</p>
+      </details>
+      <details>
+        <summary>Có giới hạn số người dùng không?</summary>
+        <p>Không. Gói có phí tính theo doanh nghiệp, không tính theo số người.</p>
+      </details>
+      <details>
+        <summary>Relay05 có thay phần mềm kế toán, hóa đơn điện tử không?</summary>
+        <p>Không. Kết nối phần mềm kế toán (ví dụ MISA) là phần mở rộng.</p>
+      </details>
+      <details>
+        <summary>Dùng trên điện thoại được không?</summary>
+        <p>Được.</p>
+      </details>
+      <details>
+        <summary>Gói Sản xuất – Gia công khi nào có?</summary>
+        <p>Đang xây dựng, sẽ báo trên <a href="/goi/san-xuat-gia-cong/">trang gói</a>.</p>
+      </details>
+      <details>
+        <summary>Khi nào đăng ký được?</summary>
+        <p>Đang chuẩn bị. Anh/chị để lại liên hệ ở <a href="/lien-he/">trang Liên hệ</a>.</p>
+      </details>
+    </div>
+  </div>
+</Base>
+
+<style>
+  details { border-top: 1px solid var(--color-line); }
+  details:last-child { border-bottom: 1px solid var(--color-line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1.15rem 0;
+    list-style: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    flex: none;
+    margin-right: .35rem;
+    border-right: 2px solid var(--color-accent-deep);
+    border-bottom: 2px solid var(--color-accent-deep);
+    transform: rotate(45deg);
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+  details p { max-width: 48rem; padding-bottom: 1.2rem; color: var(--color-muted); }
+  details a { color: var(--color-accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: .25rem; }
+</style>
