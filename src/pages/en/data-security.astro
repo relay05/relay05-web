@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const cards = [
+  {
+    title: 'Your business manages its own data',
+    text: 'Your business can export data to Excel according to the permissions granted. When you stop using Relay05, your business can get its data back and request deletion in accordance with the agreement and applicable law.',
+  },
+  {
+    title: 'Who can see what',
+    text: 'Each person has an individual account and can only access data and perform actions within the permissions granted for their work.',
+  },
+  {
+    title: 'Encryption in transit',
+    text: 'HTTPS encrypts data as it travels between your browser and Relay05.',
+  },
+  {
+    title: 'Backup and recovery',
+    text: 'Relay05 backs up data regularly and tests data recovery.',
+  },
+  {
+    title: 'When an incident occurs',
+    text: 'If Relay05 detects an incident affecting your business data, we will promptly notify you and work with you to address and resolve the incident in accordance with applicable law.',
+  },
+  {
+    title: 'How we use data',
+    text: 'Relay05 does not use your business data for advertising. Relay05 provides data to infrastructure providers only to the extent necessary, in accordance with confidentiality agreements and applicable law. Relay05 complies with lawful requests from the competent authorities.',
+  },
+];
+---
+
+<Base
+  title="Data and security | Relay05"
+  description={cards[0].text}
+  lang="en"
+  viPath="/du-lieu-va-bao-mat/"
+  enPath="/en/data-security/"
+>
+  <div class="bg-ink text-paper">
+    <div class="wrap pt-6 pb-14 md:pb-20">
+      <nav aria-label="Breadcrumb" class="mb-9 flex items-center gap-3 text-sm text-mist md:mb-12">
+        <a href="/en/" class="hover:underline">Home</a><span aria-hidden="true">/</span><span aria-current="page">Data and security</span>
+      </nav>
+      <h1 class="text-[clamp(2.45rem,4.5vw,4.25rem)] leading-tight font-extrabold tracking-tight text-balance">Data and security</h1>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="wrap py-12 md:py-20">
+      <div class="grid gap-5 md:grid-cols-2">
+        {cards.map(({ title, text }) => (
+          <article class="border-t-[3px] border-accent-deep bg-paper p-5 lg:p-7">
+            <h2 class="text-xl font-bold">{title}</h2>
+            <p class="mt-3 text-muted">{text}</p>
+          </article>
+        ))}
+      </div>
+      <a class="mt-8 inline-block font-semibold text-accent-deep underline underline-offset-4" href="/chinh-sach-bao-mat/">Privacy policy (Vietnamese)</a>
+    </div>
+  </div>
+</Base>
